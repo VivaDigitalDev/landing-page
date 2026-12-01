@@ -4,6 +4,10 @@ import Nav from './Nav.jsx'
 import Footer from './Footer.jsx'
 import Propuesta from './Propuesta.jsx'
 import { Arrow, MainButton, Rich } from './ui.jsx'
+import medidas from '../medidas.json'
+
+// ancho y alto reales de cada foto de /img (evita que la página salte al cargar)
+const wh = (src) => { const d = medidas[src]; return d ? { width: d[0], height: d[1] } : {} }
 
 // Página de un servicio (/servicios/<slug>/): portada con su foto, qué incluye, los trabajos
 // de ese servicio (uno por pantalla) y los otros servicios. Comparte nav, footer y botón con la home.
@@ -26,7 +30,7 @@ export default function ServicePage({ slug }) {
             </div>
           ) : (
             <picture className="hero__pic">
-              <img className="hero__bg" src={p.hero.src} alt={p.hero.alt} fetchpriority="high"
+              <img className="hero__bg" src={p.hero.src} alt={p.hero.alt} {...wh(p.hero.src)} fetchpriority="high"
                 style={{ '--ly-pos': p.hero.pos, '--ly-pos-phone': p.hero.pos }} />
             </picture>
           )}
@@ -103,7 +107,7 @@ export default function ServicePage({ slug }) {
                           <video className="frame__img" data-caso="" data-sound="" src={m.video} poster={m.poster} width={m.w} height={m.h}
                             muted loop playsInline preload="metadata" aria-label={m.alt} />
                         ) : (
-                          <img className="frame__img" src={m.src} alt={m.alt} loading="lazy" />
+                          <img className="frame__img" src={m.src} alt={m.alt} {...wh(m.src)} loading="lazy" decoding="async" />
                         )}
                       </div>
                     ))}
@@ -165,7 +169,7 @@ export default function ServicePage({ slug }) {
                 return (
                   <a className="otro span-3" href={`/servicios/${s}/`} key={s}>
                     <div className={`frame frame--photo otro__pic${paginas[s].thumb ? ' otro__pic--sticker' : ''}`}>
-                      <img className="frame__img" src={(paginas[s].thumb || paginas[s].hero).src} alt="" loading="lazy" style={{ objectPosition: paginas[s].hero.pos }} />
+                      <img className="frame__img" src={(paginas[s].thumb || paginas[s].hero).src} alt="" {...wh((paginas[s].thumb || paginas[s].hero).src)} loading="lazy" decoding="async" style={{ objectPosition: paginas[s].hero.pos }} />
                     </div>
                     <span className="otro__name">{o.name} <Arrow /></span>
                     <span className="otro__line">{o.line}</span>

@@ -7,16 +7,19 @@ export const MAIN_ACTION = 'Pedí una propuesta'
 export const nav = [
   { id: 'servicios', label: 'Servicios' },
   { id: 'trabajos', label: 'Trabajos' },
-  { id: 'metodo', label: 'Método' },
+  { id: 'metodo', label: 'Cómo trabajamos' },
   { id: 'preguntas', label: 'Preguntas' },
 ]
 
 export const hero = {
   // cada frase va en su propia línea (separadas por |); la palabra entre asteriscos va en serif itálica
-  sub: 'Agencia para pymes, desde Rosario.',
+  sub: 'Marca, redes, foto y video con dron, web y automatización para pymes. Desde Rosario.',
+  // crédito de la foto de portada: es una sesión nuestra, lleva al caso
+  nota: 'Proyectos desde USD 500 · Respondemos por WhatsApp',
+  credito: { text: 'Foto: nuestra sesión para un izakaya', href: '/servicios/fotografia-producto/#caso-izakaya' },
   title: 'Creamos tu *marca*.|Mostramos tus *productos*.|Hacemos que se *vendan*.',
   sticker: { src: '/img/sticker-forreal.webp', w: 640, h: 220 },
-  photo: { src: '/img/portada.jpg', webp: '/img/portada.webp', alt: 'El equipo de Viva revisa un proyecto en una notebook, en el estudio con moodboards de la marca en la pared rosa' },
+  photo: { src: '/img/portada-izakaya.jpg', webp: '/img/portada-izakaya.webp', w: 1400, h: 934, alt: 'Gente en la barra de un izakaya de noche, bajo faroles de papel encendidos' },
 }
 
 export const servicios = {
@@ -26,7 +29,7 @@ export const servicios = {
     {
       key: 'branding',
       name: 'Estrategia y branding',
-      line: 'Posicionamiento, logo y sistema visual para tu marca.',
+      line: 'Qué decir y cómo verte: logo, colores y piezas de tu marca.',
       img: { src: '/img/servicio-branding.webp', alt: 'Una persona fotografía con el celular una pared con piezas de la marca Viva', pos: '55% 50%' },
     },
     {
@@ -45,7 +48,7 @@ export const servicios = {
     {
       key: 'web',
       name: 'Web y ecommerce',
-      line: 'Landings y sitios pensados para vender, y su mantenimiento.',
+      line: 'Páginas y tiendas online pensadas para vender, y su mantenimiento.',
       img: { src: '/img/servicio-web.webp', alt: 'Manos escribiendo código en una notebook con un sticker de Viva, con una taza bordó en el escritorio', pos: '40% 50%' },
       sticker: '/img/sticker-globo.webp',
     },
@@ -72,8 +75,8 @@ export const servicios = {
 export const manifiesto = {
   label: 'Por qué Viva',
   // una sola palabra fuerte va en <strong>: se ilumina en rosa al pasar por el centro de la pantalla
-  before: 'Somos el equipo creativo y estratégico que tu pyme necesitaba: diseño, contenido, web y automatización juntos, para que tu marca se vea profesional, comunique claro y ',
-  strong: 'venda más',
+  before: 'Un solo equipo en Rosario hace tu marca, tus fotos y videos con dron, tu web y tu chatbot de WhatsApp. En vez de coordinar varios proveedores, hablás con una persona del equipo en cada etapa y todo ',
+  strong: 'sale con la misma voz',
   after: '.',
   sticker: { src: '/img/sticker-simplify.webp', w: 640, h: 417 },
 }
@@ -85,32 +88,32 @@ export const trabajos = {
     {
       title: 'Awaynt: web',
       caso: 'web-ecommerce#caso-awaynt',
-      line: 'Diseño y desarrollo de la web de una app para Mac: la interfaz, una demo que se puede tocar, los precios y la descarga.',
-      img: { src: '/img/casos/web-awaynt.jpg', alt: 'Portada de la web de Awaynt, con el título «Not away.» y el menú de la app', w: 1440, h: 900, posPhone: '8% 40%' },
-    },
-    {
-      title: 'Fundación P3000: web',
-      caso: 'web-ecommerce#caso-fundacion-p3000',
-      line: 'El sitio de la fundación: sus propuestas, actividades, equipo, blog y contacto por WhatsApp.',
-      img: { src: '/img/casos/web-p3000-sitio.jpg', alt: 'Portada del sitio de Fundación P3000: «Aprender para ser, crear y conectar»', w: 1440, h: 900, posPhone: '10% 40%' },
-    },
-    {
-      title: 'Fundación P3000: identidad',
-      caso: 'estrategia-branding#caso-fundacion-p3000',
-      line: 'Logo, sistema visual y todas las piezas de su summit anual: escenario, credenciales y revista.',
-      img: { src: '/img/p3000-3.jpg', alt: 'Escenario del summit de Fundación P3000 con la nueva identidad en pantalla', w: 1200, h: 675, posPhone: '50% 50%' },
-    },
-    {
-      title: 'The Golf Room: marca',
-      caso: 'estrategia-branding#caso-the-golf-room',
-      line: 'Brandbook, merchandising, redes y vía pública para un espacio de golf con simuladores.',
-      img: { src: '/img/golf-0.jpg', alt: 'Jugador frente al simulador de The Golf Room con el logo proyectado', w: 1200, h: 675, posPhone: '55% 50%' },
+      line: 'La web de una app para Mac: interfaz, demo para probar, precios y descarga.',
+      img: { src: '/img/casos/web-awaynt.webp', alt: 'Portada de la web de Awaynt, con el título «Not away.» y el menú de la app', w: 1440, h: 900, posPhone: '8% 40%' },
     },
     {
       title: 'Fotografía gastronómica',
       caso: 'fotografia-producto#caso-izakaya',
-      line: 'Fotos de producto, ambiente y equipo para cafés, restaurantes y alojamientos.',
-      img: { src: '/img/foto-izakaya.jpg', alt: 'Cocinero trabajando en la barra de un izakaya iluminado en rojo', w: 1600, h: 1066, posPhone: '58% 50%' },
+      line: 'Producto, ambiente y equipo para cafés, restaurantes y alojamientos.',
+      img: { src: '/img/foto-izakaya.webp', alt: 'Cocinero trabajando en la barra de un izakaya iluminado en rojo', w: 1600, h: 1066, posPhone: '58% 50%' },
+    },
+    {
+      title: 'Fundación P3000: web',
+      caso: 'web-ecommerce#caso-fundacion-p3000',
+      line: 'El sitio de la fundación: propuestas, actividades, blog y contacto.',
+      img: { src: '/img/casos/web-p3000-sitio.webp', alt: 'Portada del sitio de Fundación P3000: «Aprender para ser, crear y conectar»', w: 1440, h: 900, posPhone: '10% 40%' },
+    },
+    {
+      title: 'Fundación P3000: identidad',
+      caso: 'estrategia-branding#caso-fundacion-p3000',
+      line: 'Logo, identidad y piezas de su summit: escenario, credenciales y revista.',
+      img: { src: '/img/p3000-3.webp', alt: 'Escenario del summit de Fundación P3000 con la nueva identidad en pantalla', w: 1200, h: 675, posPhone: '50% 50%' },
+    },
+    {
+      title: 'The Golf Room: marca',
+      caso: 'estrategia-branding#caso-the-golf-room',
+      line: 'Brandbook, merch, redes y vía pública para un golf con simuladores.',
+      img: { src: '/img/golf-0.webp', alt: 'Jugador frente al simulador de The Golf Room con el logo proyectado', w: 1200, h: 675, posPhone: '55% 50%' },
     },
   ],
 
@@ -129,7 +132,7 @@ export const metodo = {
 
 export const preguntas = {
   title: 'Preguntas *frecuentes*',
-  lead: '¿Te queda alguna duda? Escribinos y la vemos juntos.',
+  lead: '¿No encontrás tu respuesta? Escribinos y la vemos juntos.',
   items: [
     { q: '¿Puedo contratar un solo servicio?', a: 'Sí. Podés empezar por lo que más necesitás y sumar otros servicios después.' },
     { q: '¿Trabajan por proyecto o por mes?', a: 'Las dos formas. Depende del alcance y de si el trabajo sigue en el tiempo.' },
@@ -142,9 +145,9 @@ export const preguntas = {
 export const propuesta = {
   title: 'Pedí una *propuesta*',
   lead: 'Elegí los servicios y tu rango de inversión. Al enviar se abre WhatsApp con el mensaje listo.',
-  hours: 'Respondemos de lunes a viernes, de 9 a 18.',
+  hours: 'Te responde alguien del equipo por WhatsApp, de lunes a viernes de 9 a 18.',
   servicios: ['Estrategia y branding', 'Contenido y redes', 'Fotografía y video', 'Video con dron', 'Web y ecommerce', 'Automatización', 'Todavía no lo sé'],
-  inversion: ['USD 500 a 1.000', 'USD 1.000 a 2.500', 'USD 2.500 a 5.000', 'Más de USD 5.000', 'A definir'],
+  inversion: ['USD 500–1.000', 'USD 1.000–2.500', 'USD 2.500–5.000', 'Más de USD 5.000', 'A definir'],
 }
 
 export const cierre = {

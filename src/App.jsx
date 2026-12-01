@@ -17,8 +17,8 @@ export default function App() {
       <main id="top">
         <Hero />
         <Servicios />
-        <Manifiesto />
         <Trabajos />
+        <Manifiesto />
         <Metodo />
         <Preguntas />
         <Propuesta />
