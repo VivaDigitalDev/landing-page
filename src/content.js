@@ -1,7 +1,7 @@
 // Todo el texto de la página vive acá: para cambiar un título, un servicio o un caso,
 // se edita este archivo y no hace falta tocar los componentes.
 
-export const WHATSAPP = '543412175627'
+export const WHATSAPP = '5493412786280'
 export const MAIN_ACTION = 'Pedí una propuesta'
 
 export const nav = [
