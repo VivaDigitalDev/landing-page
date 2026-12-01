@@ -1,5 +1,5 @@
-import { propuesta, WHATSAPP, MAIN_ACTION } from '../content.js'
-import { Rich } from './ui.jsx'
+import { propuesta, WHATSAPP } from '../content.js'
+import { Arrow, Rich } from './ui.jsx'
 
 // booking-form: el pedido de propuesta. Al enviar, src/whatsapp.js arma el mensaje
 // y abre WhatsApp con el número de Viva (el formulario no guarda datos).
@@ -27,7 +27,7 @@ export default function Propuesta({ elegido } = {}) {
               </div>
             </fieldset>
             <fieldset className="field">
-              <legend>Inversión estimada</legend>
+              <legend>Inversión estimada <span className="muted">(opcional)</span></legend>
               <div className="choices">
                 {propuesta.inversion.map((s, i) => (
                   <label className="choice" key={s} htmlFor={`f-i${i}`}>
@@ -42,8 +42,9 @@ export default function Propuesta({ elegido } = {}) {
               <textarea id="f-contexto" name="contexto" rows={3} autoComplete="off" placeholder="Ej.: tenemos una tienda de ropa y queremos renovar el logo y las redes"></textarea>
             </div>
             <input type="hidden" name="text" value="" />
-            <div className="btn-row"><button className="btn btn--primary" type="submit">{MAIN_ACTION}</button></div>
+            <div className="btn-row"><button className="btn btn--primary" type="submit">Enviar por WhatsApp</button></div>
             <p className="form__status" role="status" data-form-status=""></p>
+            <p className="form__alt">¿Preferís escribir directo? <a className="link" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Viva, quiero contarles sobre mi marca.')}`} target="_blank" rel="noopener">Escribinos por WhatsApp <Arrow /></a></p>
           </form>
         </div>
       </div>

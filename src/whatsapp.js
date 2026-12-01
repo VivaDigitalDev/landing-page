@@ -67,3 +67,27 @@ if (navBar) {
     t = setTimeout(() => navBar.classList.remove('is-scrolling'), 400)
   }, { passive: true })
 }
+
+// Menú del celular: el botón que despliega Servicios, en español; y tocar "Servicios" despliega
+// la lista igual que la flecha (en compu sigue llevando a la sección)
+// (el botón lo crea system.js, que carga después: se espera a que la página termine de cargar)
+const menuEnEspanol = () => document.querySelectorAll('.nav__expand').forEach((b) => {
+  const item = b.closest('.nav__item')
+  const nombre = item?.querySelector('.nav__link')?.textContent.trim() || 'la sección'
+  const pintar = () => b.setAttribute('aria-label', `${b.getAttribute('aria-expanded') === 'true' ? 'Ocultar' : 'Ver'} ${nombre}`)
+  pintar()
+  b.addEventListener('click', () => setTimeout(pintar))
+  item?.querySelector('.nav__link')?.addEventListener('click', (e) => {
+    if (matchMedia('(min-width: 1024px)').matches) return
+    e.preventDefault(); e.stopPropagation(); b.click()
+  })
+})
+if (document.readyState === 'complete') menuEnEspanol(); else addEventListener('load', menuEnEspanol)
+
+// Con el menú del celular abierto, lo de atrás queda inerte: el teclado y el lector de pantalla
+// no pueden salir del menú hacia contenido que no se ve (system.js pone body.nav-locked al abrirlo)
+const atras = () => document.querySelectorAll('main, footer, .actionbar')
+new MutationObserver(() => {
+  const abierto = document.body.classList.contains('nav-locked')
+  atras().forEach((el) => { el.inert = abierto })
+}).observe(document.body, { attributes: true, attributeFilter: ['class'] })

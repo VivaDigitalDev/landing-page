@@ -85,11 +85,11 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
 @media (max-width: 639px) { .hero .hero__title { font-size: clamp(26px, 6.8vw, 30px); } }
 
 /* hero sobre el rojo de la marca: texto crema, palabras en serif lima, botón lima */
-.hero--brand { background: var(--viva-red); color: #fff7f0;
-  --ink: #fff7f0; --muted: #fbe3e5; --bg: var(--viva-red);
-  --line: rgb(255 247 240 / .18); --line-strong: rgb(255 247 240 / .4);
-  --action: var(--viva-lime); --action-ink: #5e0a2b; --surface: rgb(255 247 240 / .16); }
-.hero--brand :is(h1, .hero__lead) { color: #fff7f0; }
+.hero--brand { background: var(--viva-red); color: var(--viva-crema);
+  --ink: var(--viva-crema); --muted: var(--viva-rosa-suave); --bg: var(--viva-red);
+  --line: color-mix(in srgb, var(--viva-crema) 18%, transparent); --line-strong: color-mix(in srgb, var(--viva-crema) 40%, transparent);
+  --action: var(--viva-lime); --action-ink: var(--viva-bordo); --surface: color-mix(in srgb, var(--viva-crema) 16%, transparent); }
+.hero--brand :is(h1, .hero__lead) { color: var(--viva-crema); }
 .hero--brand .serif { color: var(--viva-lime); }
 
 
@@ -101,10 +101,10 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
 @media (min-width: 1024px) {
   .hero--photo.hero--brand { background: #1b1b1b; }
   .hero--photo.hero--brand > .wrap > .hero-text { justify-content: flex-end; }
-  .hero--photo.hero--brand .hero__text { width: auto; max-width: 640px; padding: var(--s-6) var(--s-7) var(--s-7); background: var(--viva-red); color: #fff7f0;
-    --ink: #fff7f0; --muted: #fbe3e5; --line: rgb(255 247 240 / .18); --line-strong: rgb(255 247 240 / .4); }
-  .hero--photo.hero--brand .hero__text h1 { color: #fff7f0; }
-  .hero--photo.hero--brand .btn-row { --ink: #fff7f0; --bg: var(--viva-red); --action: var(--viva-lime); --action-ink: #5e0a2b; --line-strong: rgb(255 247 240 / .4); --surface: rgb(94 10 43 / .28); margin-top: var(--s-6); }
+  .hero--photo.hero--brand .hero__text { width: auto; max-width: 640px; padding: var(--s-6) var(--s-7) var(--s-7); background: var(--viva-red); color: var(--viva-crema);
+    --ink: var(--viva-crema); --muted: var(--viva-rosa-suave); --line: color-mix(in srgb, var(--viva-crema) 18%, transparent); --line-strong: color-mix(in srgb, var(--viva-crema) 40%, transparent); }
+  .hero--photo.hero--brand .hero__text h1 { color: var(--viva-crema); }
+  .hero--photo.hero--brand .btn-row { --ink: var(--viva-crema); --bg: var(--viva-red); --action: var(--viva-lime); --action-ink: var(--viva-bordo); --line-strong: color-mix(in srgb, var(--viva-crema) 40%, transparent); --surface: color-mix(in srgb, var(--viva-bordo) 28%, transparent); margin-top: var(--s-6); }
   .hero--photo.hero--brand .hero__title { font-size: clamp(34px, 1.1vw + 22px, 44px); }
   .hero--brand > .hero__sticker { position: absolute; z-index: 1; right: max(var(--gut), 50% - 640px); bottom: 64px;
     width: clamp(260px, 22vw, 380px); height: auto; transform: rotate(-6deg); pointer-events: none; }
@@ -112,8 +112,8 @@ h1 .serif, h2 .serif { font-size: 1.08em; line-height: 0; }
 /* debajo de 1024px: la foto arriba y el texto sobre el rojo, a todo el ancho */
 @media (max-width: 1023px) {
   .hero--brand > .hero__sticker { display: none; }
-  .hero--photo.hero--brand .hero__text, .hero--photo.hero--brand .hero__text h1 { color: #fff7f0; --ink: #fff7f0; --muted: #fbe3e5; }
-  .hero--photo.hero--brand .btn-row { --ink: #fff7f0; --bg: var(--viva-red); --action: var(--viva-lime); --action-ink: #5e0a2b; --line-strong: rgb(255 247 240 / .4); --surface: rgb(94 10 43 / .28); }
+  .hero--photo.hero--brand .hero__text, .hero--photo.hero--brand .hero__text h1 { color: var(--viva-crema); --ink: var(--viva-crema); --muted: var(--viva-rosa-suave); }
+  .hero--photo.hero--brand .btn-row { --ink: var(--viva-crema); --bg: var(--viva-red); --action: var(--viva-lime); --action-ink: var(--viva-bordo); --line-strong: color-mix(in srgb, var(--viva-crema) 40%, transparent); --surface: color-mix(in srgb, var(--viva-bordo) 28%, transparent); }
   .hero--photo.hero--brand > .hero__pic { top: var(--nav); bottom: auto; height: var(--photo); }
   .hero--photo.hero--brand > .hero__pic > img { object-position: var(--ly-pos-phone, var(--ly-pos, 50% 50%)); }
 }
@@ -139,7 +139,7 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 .actionbar.is-off { transform: translateY(100%); visibility: hidden; }
 
 /* portada: una línea corta bajo el título que dice para quién y dónde */
-.hero .hero__sub { margin: var(--s-3) 0 0; font-size: 17px; font-weight: 500; line-height: 1.35; color: #fff7f0; max-width: none; }
+.hero .hero__sub { margin: var(--s-3) 0 0; font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--viva-crema); max-width: none; }
 
 /* celular y tablet: el sticker FORREAL en el rojo de abajo, a la derecha */
 @media (max-width: 1023px) {
@@ -156,12 +156,12 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 }
 
 /* "Ver trabajos" sobre la caja roja: fondo bordó translúcido para que el crema llegue a 4.5:1 */
-.hero--brand .btn-row .btn--secondary { background-color: rgb(94 10 43 / .3); }
+.hero--brand .btn-row .btn--secondary { background-color: color-mix(in srgb, var(--viva-bordo) 30%, transparent); }
 
 /* ---- ronda 2 de la crítica ---- */
 
 /* el botón principal es el mismo en toda la página: lima con texto y borde bordó */
-.btn--primary { --action: var(--viva-lime); --action-ink: #5e0a2b; border: 1px solid #5e0a2b; }
+.btn--primary { --action: var(--viva-lime); --action-ink: var(--viva-bordo); border: 1px solid var(--viva-bordo); }
 .hero--brand .btn--primary { border-color: transparent; }
 
 /* cierre: "Abrir WhatsApp" del ancho de su texto */
@@ -268,9 +268,9 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 
 /* botón de pausa de los videos de los casos */
 .caso__play, .caso__sound { width: 44px; height: 44px; display: grid; place-items: center;
-  border: 0; border-radius: 999px; background: rgb(94 10 43 / .72); color: #fff7f0; cursor: pointer; }
+  border: 0; border-radius: 999px; background: color-mix(in srgb, var(--viva-bordo) 72%, transparent); color: var(--viva-crema); cursor: pointer; }
 .caso__play svg, .caso__sound svg { width: 16px; height: 16px; }
-:is(.caso__play, .caso__sound):hover { background: #5e0a2b; }
+:is(.caso__play, .caso__sound):hover { background: var(--viva-bordo); }
 :is(.caso__play, .caso__sound):focus-visible { outline: 2px solid var(--viva-lime); outline-offset: 2px; }
 
 /* el diagrama de automatización en su marco */
@@ -346,18 +346,18 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 .mo-ph__more .m-arrow { width: 12px; height: 12px; }
 
 /* rubro de cada caso: rojo más oscuro para llegar a 4.5:1 sobre el beige */
-.caso__rubro { color: color-mix(in oklab, var(--viva-red) 78%, #5e0a2b); }
+.caso__rubro { color: color-mix(in oklab, var(--viva-red) 78%, var(--viva-bordo)); }
 
 /* el botón de pausa siempre en la esquina (el kit centra los hijos del marco) */
 .frame > .caso__controls { position: absolute; z-index: 2; right: 16px; bottom: 16px; left: auto; top: auto; margin: 0; display: flex; gap: var(--s-2); }
 .frame > .caso__controls > .caso__play { position: static; }
 
 /* "Otros servicios": el robot de Automatización sobre bordó */
-.otro__pic--sticker { background: #5e0a2b; }
+.otro__pic--sticker { background: var(--viva-bordo); }
 .otro__pic--sticker > .frame__img { object-fit: contain; padding: 18%; }
 
 /* portada de Automatización: el diagrama sobre bordó en lugar de una foto */
-.hero__pic--diagram { background: #5e0a2b; display: grid; place-items: center; }
+.hero__pic--diagram { background: var(--viva-bordo); display: grid; place-items: center; }
 .hero__pic--diagram .dg { width: min(560px, 80%); }
 @media (min-width: 1024px) {
   .hero__pic--diagram { place-items: center end; padding-right: max(var(--gut, 80px), 50% - 640px); }
@@ -366,16 +366,16 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 @media (max-width: 1023px) { .hero__pic--diagram { padding: var(--s-5); } .hero__pic--diagram .dg { width: min(460px, 100%); } }
 
 /* el chat de ejemplo de Automatización */
-.chat { border-radius: var(--r-lg); overflow: hidden; background: #ece5dd; box-shadow: 0 12px 32px rgb(94 10 43 / .12); align-self: center; }
-.chat__bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: #5e0a2b; color: #fff7f0; }
+.chat { border-radius: var(--r-lg); overflow: hidden; background: #ece5dd; box-shadow: 0 12px 32px color-mix(in srgb, var(--viva-bordo) 12%, transparent); align-self: center; }
+.chat__bar { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); background: var(--viva-bordo); color: var(--viva-crema); }
 .chat__bar strong { display: block; font-size: 15px; }
 .chat__bar small { display: block; font-size: 13px; opacity: .8; }
-.chat__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--viva-lime); color: #5e0a2b; font-weight: 700; }
+.chat__avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--viva-lime); color: var(--viva-bordo); font-weight: 700; }
 .chat__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5) var(--s-4); }
 .chat__msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 16px; line-height: 1.4; color: #2b1a1f; }
 .chat__msg--in { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
 .chat__msg--out { align-self: flex-end; background: #dcf8c6; border-top-right-radius: 4px; }
-.chat__note { align-self: center; margin-top: var(--s-2); padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .7); font-size: 13px; color: #5e0a2b; }
+.chat__note { align-self: center; margin-top: var(--s-2); padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .7); font-size: 13px; color: var(--viva-bordo); }
 @media (max-width: 1279px) { .chat { grid-column: 1 / -1; } }
 
 /* Método y "Qué incluye": texto más grande, menos vacío */
@@ -415,8 +415,8 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 @media (max-width: 639px) { .caso__split .caso__media--vertical { width: 100%; aspect-ratio: 4 / 5 !important; } }
 
 /* botón de sonido, junto al de pausa */
-.caso__sound { display: grid; place-items: center; border: 0; border-radius: 999px; background: rgb(94 10 43 / .72); color: #fff7f0; cursor: pointer; }
-.caso__sound[aria-pressed="true"] { background: var(--viva-lime); color: #5e0a2b; }
+.caso__sound { display: grid; place-items: center; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--viva-bordo) 72%, transparent); color: var(--viva-crema); cursor: pointer; }
+.caso__sound[aria-pressed="true"] { background: var(--viva-lime); color: var(--viva-bordo); }
 
 /* tira deslizable de videos (Fotografía): todos del mismo alto, se corren con el dedo o con las flechas */
 .reel { display: flex; flex-direction: column; gap: var(--s-4); min-height: 0; }
@@ -427,8 +427,8 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 .reel__item { flex: none; height: 100%; width: auto; scroll-snap-align: start; position: relative; border-radius: var(--r-lg); overflow: hidden; }
 .reel__item > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .reel__nav { display: flex; gap: var(--s-2); justify-content: flex-end; }
-.reel__btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px; border: 1px solid #5e0a2b; background: transparent; color: #5e0a2b; cursor: pointer; }
-.reel__btn:hover:not(:disabled) { background: #5e0a2b; color: #fff7f0; }
+.reel__btn { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--viva-bordo); background: transparent; color: var(--viva-bordo); cursor: pointer; }
+.reel__btn:hover:not(:disabled) { background: var(--viva-bordo); color: var(--viva-crema); }
 .reel__btn:disabled { opacity: .35; cursor: default; }
 .reel__btn .m-arrow { width: 14px; height: 14px; }
 .reel__btn[data-reel-prev] .m-arrow { transform: scaleX(-1); }
@@ -443,8 +443,8 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 /* títulos de portada repartidos parejo entre líneas */
 .hero .hero__title { text-wrap: balance; }
 /* "Abrir WhatsApp" del cierre con contraste sobre el bordó */
-.footer--dark .closing__cta .btn--secondary { color: #fff7f0; border: 1px solid rgb(255 247 240 / .7); background: transparent; }
-.footer--dark .closing__cta .btn--secondary:hover { background: rgb(255 247 240 / .12); }
+.footer--dark .closing__cta .btn--secondary { color: var(--viva-crema); border: 1px solid color-mix(in srgb, var(--viva-crema) 70%, transparent); background: transparent; }
+.footer--dark .closing__cta .btn--secondary:hover { background: color-mix(in srgb, var(--viva-crema) 12%, transparent); }
 /* filas de Servicios: la flecha en su propia columna, a la derecha del texto */
 @media (min-width: 1024px) {
   #servicios .rows__link { width: 100%; }
@@ -459,3 +459,183 @@ h1 .serif, h2 .serif { text-transform: none; letter-spacing: -0.01em; }
 /* celular: la tira de videos deja lugar a la barra fija de abajo */
 @media (max-width: 639px) { .reel__nav { margin-bottom: var(--bar, 64px); } }
 
+
+/* portada como la de las propuestas: foto a sangre, degradé bordó desde la izquierda,
+   título suelto (sin caja) y palabras en serif rosa */
+.hero--cover { --bg: var(--viva-bordo); background: var(--viva-bordo); }
+.hero--cover.hero--photo > .hero__pic::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.hero--cover .serif { color: var(--p-inv-accent, #ee91fb); }
+.hero--cover .btn-row { --bg: var(--viva-bordo); }
+@media (min-width: 1024px) {
+  .hero--cover.hero--photo.hero--brand { background: var(--viva-bordo); }
+  .hero--cover.hero--photo > .hero__pic::after {
+    background: linear-gradient(90deg, var(--viva-bordo) 0%, color-mix(in srgb, var(--viva-bordo) 95%, transparent) 36%, color-mix(in srgb, var(--viva-bordo) 60%, transparent) 60%, color-mix(in srgb, var(--viva-bordo) 20%, transparent) 100%); }
+  .hero--cover.hero--photo.hero--brand > .wrap > .hero-text { justify-content: center; }
+  .hero--cover.hero--photo.hero--brand .hero__text { background: none; padding: 0; max-width: 760px; }
+  .hero--cover.hero--photo.hero--brand .hero__title { font-size: clamp(40px, 1.8vw + 20px, 58px); line-height: 1.02; }
+  .hero--cover .hero__sub { font-size: 19px; }
+}
+@media (max-width: 1023px) {
+  .hero--cover.hero--photo > .hero__pic::after { background: linear-gradient(180deg, color-mix(in srgb, var(--viva-bordo) 15%, transparent) 0%, color-mix(in srgb, var(--viva-bordo) 35%, transparent) 60%, var(--viva-bordo) 100%); }
+}
+
+/* ---- crítica 30/11: portada, casos, cierre y formulario ---- */
+
+/* portada: el título más grande, a la escala de la portada de las propuestas */
+@media (min-width: 1024px) {
+  .hero--cover.hero--photo.hero--brand .hero__text { max-width: 880px; }
+  .hero--cover.hero--photo.hero--brand .hero__title { font-size: clamp(44px, 2.6vw + 22px, 68px); line-height: 1; }
+  .hero--cover .hero__sub { max-width: 46ch; }
+}
+/* celular y tablet: el título en sus 3 líneas, del tamaño más grande que entra en el ancho */
+@media (max-width: 1023px) { .hero--cover .hero__title { font-size: clamp(21px, 8vw - 4px, 44px) !important; line-height: 1.04; } .hero--cover .hero__title > span { white-space: nowrap; } }
+@media (max-width: 639px) { .hero--photo.hero--cover { --photo: 40svh; } .hero--cover .hero__sub { font-size: 15px; } }
+
+/* crédito de la foto de portada: es nuestra sesión, lleva al caso */
+.hero__credit { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: var(--viva-crema); text-decoration: none;
+  padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--viva-bordo) 72%, transparent); }
+.hero__credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero__credit .m-arrow { width: 10px; height: 10px; }
+@media (min-width: 1024px) { .hero__credit { left: max(var(--gut), 50% - 640px); bottom: 32px; } }
+@media (max-width: 1023px) {
+  /* el crédito arriba a la derecha de la foto; el sticker pisa el borde entre la foto y el título */
+  .hero__credit { right: var(--gut, 24px); top: calc(var(--nav) + 12px); font-size: 12px; padding: 5px 10px; }
+  .hero__credit::after { content: ''; position: absolute; inset: -8px -4px; }
+  .hero--cover.hero--brand > .hero__sticker { top: calc(var(--nav) + var(--photo) - 46px); bottom: auto;
+    width: clamp(120px, 32vw, 190px); transform: rotate(-5deg); }
+}
+
+/* Trabajos: cinco casos en dos pantallas de recorrido (no tres), y el texto del caso cambia sin demora */
+#trabajos[data-moment="photo-chapters"].is-live { --mo-hold: 2 !important; }
+[data-moment="photo-chapters"].is-live .mo-ph__words,
+[data-moment="photo-chapters"].is-live .mo-ph__ch.is-on .mo-ph__words { transition-duration: 120ms; transition-delay: 0ms; }
+/* Método: el número arriba, como se lee un paso */
+#metodo .step-num { order: 0; margin-top: 0; }
+#metodo .card { justify-content: space-between; }
+#metodo .card h3 { margin-top: auto; }
+
+/* Método, Preguntas y Propuesta miden lo que pide su contenido, sin pantalla vacía */
+@media (min-width: 640px) {
+  :is(#metodo, #preguntas, #propuesta) { min-height: 0 !important; height: auto !important;
+    padding-block: calc(var(--nav, 72px) + var(--s-6)) var(--s-9, 96px); }
+  :is(#preguntas, #propuesta) .wrap > .fill { flex: 0 0 auto; }
+  #metodo .card { min-height: clamp(240px, 32vh, 340px); }
+}
+
+/* formulario: WhatsApp directo como alternativa, debajo del botón */
+.form__alt { margin: var(--s-2) 0 0; font-size: 15px; }
+.form__alt .link { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.form__alt .m-arrow { width: 12px; height: 12px; }
+legend .muted { font-weight: 400; }
+/* celular: las opciones de a dos por fila */
+@media (max-width: 639px) {
+  #propuesta .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #propuesta .choice, #propuesta .choice span { width: 100%; }
+  #propuesta .choice span { justify-content: center; text-align: center; padding: 6px 10px; font-size: 14px; line-height: 1.2; }
+}
+/* el footer ya no repite el cierre: arranca directo con los links */
+footer.closing { min-height: 0 !important; height: auto !important; padding-top: var(--s-8) !important; }
+/* hover del botón rojo: oscurece en vez de aclarar, para que el crema siga en 4.5:1 */
+.ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, #000); }
+
+/* ---- crítica celular 30/11 ---- */
+
+/* portada: la línea de precio y WhatsApp debajo de los botones */
+.hero .hero__nota { margin: var(--s-4) 0 0; font-size: 14px; font-weight: 500; color: var(--viva-rosa-suave); }
+@media (max-width: 639px) { .hero .hero__nota { margin-top: var(--s-3); text-align: center; } }
+
+/* Trabajos en celular: sin el efecto fijado, los cinco casos apilados con su texto completo */
+@media (max-width: 639px) {
+  #trabajos:not([data-moment]) .mo-ph { display: grid; gap: var(--s-6); }
+  #trabajos:not([data-moment]) .mo-ph__head { display: grid; gap: var(--s-3); }
+  #trabajos:not([data-moment]) .mo-ph__list { display: grid; gap: var(--s-7); margin: 0; padding: 0; list-style: none; }
+  #trabajos:not([data-moment]) .mo-ph__ch { display: grid; gap: var(--s-2); }
+  #trabajos:not([data-moment]) .mo-ph__pic { margin: 0 0 var(--s-2); border-radius: var(--r-md, 12px); overflow: hidden; }
+  #trabajos:not([data-moment]) .mo-ph__pic > img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--pos-phone, 50% 50%); }
+  #trabajos:not([data-moment]) .mo-ph__ch h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.2; }
+  #trabajos:not([data-moment]) .mo-ph__ch p { font-size: 15px; line-height: 1.45; margin: 0; }
+  #trabajos:not([data-moment]) .mo-ph__more { margin-top: var(--s-1); }
+  #trabajos:not([data-moment]) .mo-ph__more .link { min-height: 44px; }
+}
+
+/* menú: el link a WhatsApp solo en el panel abierto del celular */
+.nav__wa { display: none; }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions .nav__wa { display: inline-flex; justify-content: center; align-items: center; height: 44px;
+    font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* foco del formulario en bordó (el rojo se leía como error) */
+.form :is(input, textarea, select):focus-visible, .form textarea:focus { outline: 2px solid var(--viva-bordo); outline-offset: 2px; border-color: var(--viva-bordo); }
+.choice input:focus-visible + span { outline-color: var(--viva-bordo); }
+
+/* montos del presupuesto: nunca se cortan a mitad de número */
+#propuesta fieldset:nth-of-type(2) .choice span { white-space: nowrap; }
+@media (max-width: 359px) { #propuesta fieldset:nth-of-type(2) .choices { grid-template-columns: 1fr; } }
+
+/* ícono de Instagram centrado en su caja */
+.footer .socials a { display: inline-grid; place-items: center; }
+.footer__legal span { font-size: 14px; }
+
+/* Servicios mide lo que pide su lista: sin pantalla vacía antes de Trabajos (en todos los tamaños) */
+#servicios { min-height: 0 !important; height: auto !important; padding-bottom: var(--s-8) !important; }
+#servicios .wrap > .fill { flex: 0 0 auto; min-height: 0; }
+#trabajos:not(.is-live) { padding-top: var(--s-8); }
+
+/* "Ver trabajos" del hero: al pasar el mouse el rojo se oscurece en vez de aclararse,
+   así la letra crema mantiene el contraste (antes bajaba a 4,2:1) */
+html .hero--photo.hero--brand .btn-row .btn--secondary:hover { background: color-mix(in oklab, var(--bg) 86%, #000); }
+
+/* al saltar a una sección con un ancla, el título no queda debajo de la barra fija */
+html { scroll-padding-top: calc(var(--nav, 72px) + 16px); }
+
+/* con "reducir movimiento" se apaga todo lo que se mueve, pero los cambios de color de links,
+   botones y chips siguen fundiendo suave: no mueven nada y avisan que el elemento responde */
+@media (prefers-reduced-motion: reduce) {
+  html :is(a, button, .btn, .choice span, .rows > li):not([data-m-loop] *) {
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 150ms !important;
+  }
+}
+
+/* Cómo trabajamos: línea de tiempo. En compu los cuatro pasos van sobre una línea horizontal;
+   en tablet y celular la línea baja vertical a la izquierda y los pasos se leen de arriba abajo */
+#metodo .pasos { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: var(--s-6); }
+#metodo .pasos::before { content: ""; position: absolute; background: color-mix(in srgb, var(--viva-bordo) 22%, transparent); }
+#metodo .paso { position: relative; }
+#metodo .paso__n { position: absolute; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--viva-red); color: var(--viva-crema); font: 600 18px/1 var(--font-display); letter-spacing: 0.02em; }
+#metodo .paso h3 { margin: 0 0 var(--s-2); font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.3; }
+#metodo .paso p { margin: 0; color: var(--muted); max-width: 32ch; }
+@media (min-width: 1024px) {
+  #metodo .pasos { grid-template-columns: repeat(4, 1fr); }
+  #metodo .pasos::before { left: 28px; right: 0; top: 27px; height: 2px; }
+  #metodo .paso { padding-top: 84px; }
+  #metodo .paso__n { top: 0; left: 0; }
+}
+@media (max-width: 1023px) {
+  #metodo .pasos { gap: var(--s-5); }
+  #metodo .pasos::before { left: 27px; top: 28px; bottom: 28px; width: 2px; }
+  #metodo .paso { padding-left: 80px; min-height: 56px; }
+  #metodo .paso__n { top: 0; left: 0; }
+  #metodo .paso h3 { padding-top: 14px; }
+}
+
+/* "Por qué Viva" ahora es el título de la sección, chico y en rosa sobre el bordó */
+#manifiesto .manifiesto__label { margin: 0 0 var(--s-4); font-family: var(--font-text); font-size: 14px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-inv-accent); }
+
+/* Trabajos en tablet: el mismo encuadre que en celular, así la captura de Awaynt no queda cortada en pedazos */
+@media (min-width: 640px) and (max-width: 1023px) {
+  [data-moment="photo-chapters"] .mo-ph__pic img[style*="--pos-phone"] { object-position: var(--pos-phone); }
+}
+
+/* la portada recorta lo que asome por los costados (el zoom de la foto al pasar el mouse) */
+.hero--cover { overflow-x: clip; }
+@media (max-width: 1023px) {
+  /* en vertical la línea va de número a número y termina en el 04 */
+  #metodo .pasos::before { content: none; }
+  #metodo .paso:not(:last-child)::after { content: ""; position: absolute; left: 27px; top: 56px; bottom: calc(-1 * var(--s-5)); width: 2px;
+    background: color-mix(in srgb, var(--viva-bordo) 22%, transparent); }
+}

@@ -3,6 +3,9 @@ import { servicios } from '../content.js'
 import { slugDe } from '../servicios.js'
 import { Arrow, Rich } from './ui.jsx'
 
+// versiones chicas de cada foto: 900px para la vista previa de la derecha, 240px para la miniatura de la fila
+const chica = (src, w) => src.replace(/\.webp$/, `-${w}.webp`)
+
 // peek-list: la lista a la izquierda; la imagen de la derecha cambia según la fila
 // que se señala, se enfoca o se toca (lo hace system.js).
 export default function Servicios() {
@@ -21,7 +24,7 @@ export default function Servicios() {
                 <a className="rows__link" href={`/servicios/${slugDe(s.key)}/`}><span className="rows__name">{s.name}</span><Arrow /></a>
                 <p>{s.line}</p>
                 {/* en celular y tablet la imagen va chica dentro de la fila (no hay hover) */}
-                <img className="rows__thumb" src={s.img ? s.img.src : s.sticker} alt="" aria-hidden="true" loading="lazy"
+                <img className="rows__thumb" src={s.img ? chica(s.img.src, 240) : s.sticker} alt="" aria-hidden="true" loading="lazy" decoding="async"
                   style={s.img && s.img.pos ? { objectPosition: s.img.pos } : undefined} />
               </li>
             ))}
@@ -37,7 +40,8 @@ export default function Servicios() {
                 </Fragment>
               ) : (
                 <Fragment key={s.key}>
-                  <img className="frame__img" data-peek-for={s.key} src={s.img.src} alt={s.img.alt} hidden={i > 0}
+                  <img className="frame__img" data-peek-for={s.key} src={chica(s.img.src, 900)} alt={s.img.alt} hidden={i > 0}
+                    width="900" height="1117" loading="lazy" decoding="async"
                     style={s.img.pos ? { objectPosition: s.img.pos } : undefined} />
                   {s.sticker && <img className="peek-sticker" src={s.sticker} alt="" aria-hidden="true" width="640" height="560" />}
                 </Fragment>

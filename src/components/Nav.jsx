@@ -1,4 +1,4 @@
-import { nav, servicios } from '../content.js'
+import { nav, servicios, WHATSAPP } from '../content.js'
 import { slugDe } from '../servicios.js'
 import { Logo, MainButton, toHome } from './ui.jsx'
 
@@ -48,6 +48,7 @@ export default function Nav({ home = true, local = [] }) {
         </nav>
         <div className="nav__actions">
           <MainButton arrow={false} home={home || local.includes('propuesta')} />
+          <a className="nav__wa" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Viva, quiero contarles sobre mi marca.')}`} target="_blank" rel="noopener">Escribinos por WhatsApp</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
