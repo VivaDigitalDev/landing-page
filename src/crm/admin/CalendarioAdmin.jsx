@@ -19,7 +19,7 @@ export default function CalendarioAdmin() {
     <div className="crm-page">
       <h1>Calendario de publicación</h1>
       <Calendario piezas={visibles} onSelect={(p) => navigate(`/piezas/${p.id}`)} editable />
-      <p className="crm-muted">Arrastrá una pieza a otro día para reprogramarla, o cambiale el estado desde el selector.</p>
+      <p className="crm-muted">Arrastrá una pieza a otro día para reprogramarla. Para cambiarle el estado, entrá a la pieza.</p>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { actualizarPieza, ESTADOS } from '../lib/data.js'
+import { actualizarPieza } from '../lib/data.js'
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -10,8 +10,8 @@ const DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 // piezas: [{ id, title, status, scheduledDates: ['YYYY-MM-DD', ...], clientName? }]
 // Una pieza que se repite varias veces en el mes aparece en cada una de sus fechas,
 // pero sigue siendo una sola pieza: se edita y revisa una sola vez.
-// editable: habilita arrastrar una pieza a otra fecha y cambiarle el estado al toque
-// (solo en el calendario del admin; el del cliente queda de solo lectura).
+// editable: habilita arrastrar una pieza a otra fecha (el estado se cambia desde la
+// ficha de la pieza, no acá); solo en el calendario del admin, el del cliente es de solo lectura.
 export default function Calendario({ piezas, onSelect, editable = false }) {
   const hoy = new Date()
   const [cursor, setCursor] = useState(new Date(hoy.getFullYear(), hoy.getMonth(), 1))
@@ -64,15 +64,6 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
     }
   }
 
-  async function cambiarEstado(pieceId, status) {
-    try {
-      await actualizarPieza(pieceId, { status })
-    } catch {
-      setAviso({ mensaje: 'No se pudo cambiar el estado. Probá de nuevo.' })
-      setTimeout(() => setAviso((a) => (a?.mensaje.includes('estado') ? null : a)), 6000)
-    }
-  }
-
   return (
     <div className="crm-cal">
       <div className="crm-cal__header">
@@ -105,28 +96,17 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
               >
                 <span className="crm-cal__num">{dia}</span>
                 {items.map((p) => (
-                  <div key={p.id} className="crm-cal__item-wrap">
-                    <button
-                      className="crm-cal__item"
-                      draggable={editable}
-                      onDragStart={editable ? () => setArrastrando({ pieceId: p.id, fechaOrigen: iso }) : undefined}
-                      onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
-                      onClick={() => onSelect?.(p)}
-                      title={p.title}
-                    >
-                      {p.clientName ? `${p.clientName}: ` : ''}{p.title}
-                    </button>
-                    {editable && (
-                      <select
-                        className="crm-cal__item-status"
-                        value={p.status}
-                        onClick={(e) => e.stopPropagation()}
-                        onChange={(e) => cambiarEstado(p.id, e.target.value)}
-                      >
-                        {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
-                      </select>
-                    )}
-                  </div>
+                  <button
+                    key={p.id}
+                    className="crm-cal__item"
+                    draggable={editable}
+                    onDragStart={editable ? () => setArrastrando({ pieceId: p.id, fechaOrigen: iso }) : undefined}
+                    onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
+                    onClick={() => onSelect?.(p)}
+                    title={p.title}
+                  >
+                    {p.clientName ? `${p.clientName}: ` : ''}{p.title}
+                  </button>
                 ))}
               </div>
             )
