@@ -25,7 +25,7 @@ export default function PiezaDetalleCliente() {
           {pieza.driveLinks.map((l, i) => <DriveThumb key={i} link={l} alt={pieza.title} />)}
         </div>
       )}
-      {pieza.scheduledDate && <p>📅 Se publica: {pieza.scheduledDate}</p>}
+      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
       {pieza.status === 'en_revision' && (
         <p className="crm-aviso">Esta pieza está en revisión: dejá tus comentarios abajo para que se ajuste.</p>
       )}

@@ -19,7 +19,7 @@ export default function PiezaForm() {
     copy: '',
     driveLinks: [''],
     status: 'en_diseno',
-    scheduledDate: '',
+    scheduledDates: [''],
     origin: params.get('requestId') ? 'solicitud' : 'directo',
     requestId: params.get('requestId') || null,
   })
@@ -29,7 +29,11 @@ export default function PiezaForm() {
   useEffect(() => {
     if (!editando) return
     obtenerPieza(id).then((p) => {
-      setForm({ ...p, driveLinks: p.driveLinks?.length ? p.driveLinks : [''] })
+      setForm({
+        ...p,
+        driveLinks: p.driveLinks?.length ? p.driveLinks : [''],
+        scheduledDates: p.scheduledDates?.length ? p.scheduledDates : [''],
+      })
       setCargando(false)
     })
   }, [id, editando])
@@ -39,16 +43,21 @@ export default function PiezaForm() {
   const addLink = () => setForm((f) => ({ ...f, driveLinks: [...f.driveLinks, ''] }))
   const quitarLink = (i) => setForm((f) => ({ ...f, driveLinks: f.driveLinks.filter((_, j) => j !== i) }))
 
+  const setFecha = (i, valor) => setForm((f) => ({ ...f, scheduledDates: f.scheduledDates.map((d, j) => (j === i ? valor : d)) }))
+  const addFecha = () => setForm((f) => ({ ...f, scheduledDates: [...f.scheduledDates, ''] }))
+  const quitarFecha = (i) => setForm((f) => ({ ...f, scheduledDates: f.scheduledDates.filter((_, j) => j !== i) }))
+
   async function guardar(e) {
     e.preventDefault()
     setGuardando(true)
     const driveLinks = form.driveLinks.map((l) => l.trim()).filter(Boolean)
+    const scheduledDates = [...new Set(form.scheduledDates.filter(Boolean))].sort()
     try {
       if (editando) {
-        await actualizarPieza(id, { ...form, driveLinks })
+        await actualizarPieza(id, { ...form, driveLinks, scheduledDates })
         navigate(`/piezas/${id}`)
       } else {
-        const ref = await crearPieza({ ...form, driveLinks, createdBy: user.uid })
+        const ref = await crearPieza({ ...form, driveLinks, scheduledDates, createdBy: user.uid })
         if (form.requestId) await actualizarSolicitud(form.requestId, { status: 'en_proceso' })
         navigate(`/piezas/${ref.id}`)
       }
@@ -84,10 +93,16 @@ export default function PiezaForm() {
             {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
           </select>
         </label>
-        <label>
-          Fecha de publicación
-          <input type="date" value={form.scheduledDate || ''} onChange={set('scheduledDate')} />
-        </label>
+        <div className="crm-form__drive">
+          <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
+          {form.scheduledDates.map((fecha, i) => (
+            <div key={i} className="crm-form__drive-row">
+              <input type="date" value={fecha} onChange={(e) => setFecha(i, e.target.value)} />
+              <button type="button" onClick={() => quitarFecha(i)} aria-label="Quitar">✕</button>
+            </div>
+          ))}
+          <button type="button" className="crm-btn crm-btn--ghost" onClick={addFecha}>+ Agregar otra fecha</button>
+        </div>
         <div className="crm-form__drive">
           <span>Imágenes (links de Drive)</span>
           {form.driveLinks.map((link, i) => (

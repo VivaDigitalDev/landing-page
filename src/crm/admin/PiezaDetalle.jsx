@@ -42,7 +42,7 @@ export default function PiezaDetalle() {
           {pieza.driveLinks.map((l, i) => <DriveThumb key={i} link={l} alt={pieza.title} />)}
         </div>
       )}
-      {pieza.scheduledDate && <p>📅 Se publica: {pieza.scheduledDate}</p>}
+      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
       <div className="crm-acciones">
         <Link className="crm-btn" to={`/piezas/${id}/editar`}>Editar</Link>
         <button className="crm-btn crm-btn--peligro" onClick={eliminar}>Borrar</button>

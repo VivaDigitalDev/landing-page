@@ -19,7 +19,11 @@ export default function MisPiezas() {
             {piezas.filter((p) => p.status === estado.id).map((p) => (
               <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
                 <strong>{p.title}</strong>
-                {p.scheduledDate && <span className="crm-card__fecha">{p.scheduledDate}</span>}
+                {p.scheduledDates?.length > 0 && (
+                  <span className="crm-card__fecha">
+                    {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
+                  </span>
+                )}
               </Link>
             ))}
           </div>

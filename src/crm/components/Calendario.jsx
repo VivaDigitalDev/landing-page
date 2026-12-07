@@ -7,7 +7,9 @@ const MESES = [
 ]
 const DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
-// piezas: [{ id, title, status, scheduledDate: 'YYYY-MM-DD', clientName? }]
+// piezas: [{ id, title, status, scheduledDates: ['YYYY-MM-DD', ...], clientName? }]
+// Una pieza que se repite varias veces en el mes aparece en cada una de sus fechas,
+// pero sigue siendo una sola pieza: se edita y revisa una sola vez.
 export default function Calendario({ piezas, onSelect }) {
   const hoy = new Date()
   const [cursor, setCursor] = useState(new Date(hoy.getFullYear(), hoy.getMonth(), 1))
@@ -15,8 +17,9 @@ export default function Calendario({ piezas, onSelect }) {
   const porDia = useMemo(() => {
     const map = {}
     for (const p of piezas) {
-      if (!p.scheduledDate) continue
-      ;(map[p.scheduledDate] ||= []).push(p)
+      for (const fecha of p.scheduledDates || []) {
+        (map[fecha] ||= []).push(p)
+      }
     }
     return map
   }, [piezas])

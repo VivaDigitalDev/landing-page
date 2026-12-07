@@ -37,11 +37,11 @@ export async function obtenerPieza(pieceId) {
 
 export async function crearPieza({
   clientId, title, copy, driveLinks, origin = 'directo', requestId = null, createdBy,
-  status = 'en_diseno', scheduledDate = null,
+  status = 'en_diseno', scheduledDates = [],
 }) {
   return addDoc(collection(db, 'pieces'), {
     clientId, title, copy, driveLinks: driveLinks || [],
-    status, scheduledDate: scheduledDate || null, origin, requestId,
+    status, scheduledDates: [...scheduledDates].sort(), origin, requestId,
     createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   })
 }

@@ -5,7 +5,7 @@ import DriveThumb from './DriveThumb.jsx'
 export default function FeedPreview({ piezas, onSelect }) {
   const visibles = piezas
     .filter((p) => ['aprobado', 'publicado'].includes(p.status) && p.driveLinks?.[0])
-    .sort((a, b) => (b.scheduledDate || '').localeCompare(a.scheduledDate || ''))
+    .sort((a, b) => (b.scheduledDates?.[0] || '').localeCompare(a.scheduledDates?.[0] || ''))
 
   if (visibles.length === 0) {
     return <p className="crm-muted">Todavía no hay piezas aprobadas con imagen para previsualizar el feed.</p>
