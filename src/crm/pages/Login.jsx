@@ -21,10 +21,22 @@ export default function Login() {
     try {
       await login(email.trim(), password)
     } catch (err) {
-      setError('Email o contraseña incorrectos.')
+      setError(mensajeError(err.code))
     } finally {
       setCargando(false)
     }
+  }
+
+  function mensajeError(code) {
+    if (code === 'auth/too-many-requests') {
+      return 'Demasiados intentos fallidos. Esperá unos minutos y volvé a probar, o usá "¿Olvidaste tu contraseña?".'
+    }
+    if (code === 'auth/invalid-email') return 'Ese email no es válido.'
+    if (code === 'auth/user-disabled') return 'Esta cuenta está deshabilitada. Avisale a Vicky.'
+    if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+      return 'Email o contraseña incorrectos.'
+    }
+    return `No se pudo ingresar (${code || 'error desconocido'}). Probá de nuevo.`
   }
 
   async function olvideContrasena() {
