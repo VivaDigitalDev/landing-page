@@ -1,25 +1,44 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useClienteContext } from './ClienteShell.jsx'
 import { escucharPiezasDeCliente, ESTADOS } from '../lib/data.js'
+import { mesDeFecha, labelMes } from '../lib/fechas.js'
 
 export default function MisPiezas() {
   const { clientId } = useClienteContext()
   const [piezas, setPiezas] = useState([])
+  const [mes, setMes] = useState('')
 
   useEffect(() => escucharPiezasDeCliente(clientId, setPiezas), [clientId])
 
+  const mesesDisponibles = useMemo(() => {
+    const set = new Set()
+    for (const p of piezas) for (const f of p.scheduledDates || []) set.add(mesDeFecha(f))
+    return [...set].sort()
+  }, [piezas])
+  const visibles = mes ? piezas.filter((p) => (p.scheduledDates || []).some((f) => mesDeFecha(f) === mes)) : piezas
+
   return (
     <div className="crm-page">
-      <h1>Mis piezas</h1>
+      <div className="crm-page__header">
+        <h1>Mis piezas</h1>
+        <select value={mes} onChange={(e) => setMes(e.target.value)}>
+          <option value="">Todos los meses</option>
+          {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
+        </select>
+      </div>
       <div className="crm-board">
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
-            <h2>{estado.label} <span className="crm-muted">({piezas.filter((p) => p.status === estado.id).length})</span></h2>
-            {piezas.filter((p) => p.status === estado.id).map((p) => (
+            <h2>{estado.label} <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span></h2>
+            {visibles.filter((p) => p.status === estado.id).map((p) => (
               <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
                 <strong>{p.title}</strong>
-                {p.scheduledDate && <span className="crm-card__fecha">{p.scheduledDate}</span>}
+                {p.scheduledDates?.length > 0 && (
+                  <span className="crm-card__fecha">
+                    {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
+                  </span>
+                )}
               </Link>
             ))}
           </div>

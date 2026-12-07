@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { useAuth } from '../AuthContext.jsx'
 import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS } from '../lib/data.js'
-import DriveThumb from '../components/DriveThumb.jsx'
+import ArchivoPreview from '../components/ArchivoPreview.jsx'
 
 export default function PiezaForm() {
   const { id } = useParams()
@@ -17,9 +17,9 @@ export default function PiezaForm() {
     clientId: params.get('clientId') || clientId || '',
     title: params.get('title') || '',
     copy: '',
-    driveLinks: [''],
+    archivos: [{ nombre: '', url: '' }],
     status: 'en_diseno',
-    scheduledDate: '',
+    scheduledDates: [''],
     origin: params.get('requestId') ? 'solicitud' : 'directo',
     requestId: params.get('requestId') || null,
   })
@@ -29,26 +29,38 @@ export default function PiezaForm() {
   useEffect(() => {
     if (!editando) return
     obtenerPieza(id).then((p) => {
-      setForm({ ...p, driveLinks: p.driveLinks?.length ? p.driveLinks : [''] })
+      setForm({
+        ...p,
+        archivos: p.archivos?.length ? p.archivos : [{ nombre: '', url: '' }],
+        scheduledDates: p.scheduledDates?.length ? p.scheduledDates : [''],
+      })
       setCargando(false)
     })
   }, [id, editando])
 
   const set = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }))
-  const setLink = (i, valor) => setForm((f) => ({ ...f, driveLinks: f.driveLinks.map((l, j) => (j === i ? valor : l)) }))
-  const addLink = () => setForm((f) => ({ ...f, driveLinks: [...f.driveLinks, ''] }))
-  const quitarLink = (i) => setForm((f) => ({ ...f, driveLinks: f.driveLinks.filter((_, j) => j !== i) }))
+  const setArchivo = (i, campo, valor) =>
+    setForm((f) => ({ ...f, archivos: f.archivos.map((a, j) => (j === i ? { ...a, [campo]: valor } : a)) }))
+  const addArchivo = () => setForm((f) => ({ ...f, archivos: [...f.archivos, { nombre: '', url: '' }] }))
+  const quitarArchivo = (i) => setForm((f) => ({ ...f, archivos: f.archivos.filter((_, j) => j !== i) }))
+
+  const setFecha = (i, valor) => setForm((f) => ({ ...f, scheduledDates: f.scheduledDates.map((d, j) => (j === i ? valor : d)) }))
+  const addFecha = () => setForm((f) => ({ ...f, scheduledDates: [...f.scheduledDates, ''] }))
+  const quitarFecha = (i) => setForm((f) => ({ ...f, scheduledDates: f.scheduledDates.filter((_, j) => j !== i) }))
 
   async function guardar(e) {
     e.preventDefault()
     setGuardando(true)
-    const driveLinks = form.driveLinks.map((l) => l.trim()).filter(Boolean)
+    const archivos = form.archivos
+      .map((a) => ({ nombre: a.nombre.trim(), url: a.url.trim() }))
+      .filter((a) => a.url)
+    const scheduledDates = [...new Set(form.scheduledDates.filter(Boolean))].sort()
     try {
       if (editando) {
-        await actualizarPieza(id, { ...form, driveLinks })
+        await actualizarPieza(id, { ...form, archivos, scheduledDates })
         navigate(`/piezas/${id}`)
       } else {
-        const ref = await crearPieza({ ...form, driveLinks, createdBy: user.uid })
+        const ref = await crearPieza({ ...form, archivos, scheduledDates, createdBy: user.uid })
         if (form.requestId) await actualizarSolicitud(form.requestId, { status: 'en_proceso' })
         navigate(`/piezas/${ref.id}`)
       }
@@ -84,24 +96,36 @@ export default function PiezaForm() {
             {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
           </select>
         </label>
-        <label>
-          Fecha de publicación
-          <input type="date" value={form.scheduledDate || ''} onChange={set('scheduledDate')} />
-        </label>
         <div className="crm-form__drive">
-          <span>Imágenes (links de Drive)</span>
-          {form.driveLinks.map((link, i) => (
+          <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
+          {form.scheduledDates.map((fecha, i) => (
             <div key={i} className="crm-form__drive-row">
-              <input
-                value={link}
-                onChange={(e) => setLink(i, e.target.value)}
-                placeholder="https://drive.google.com/file/d/..."
-              />
-              {link && <DriveThumb link={link} />}
-              <button type="button" onClick={() => quitarLink(i)} aria-label="Quitar">✕</button>
+              <input type="date" value={fecha} onChange={(e) => setFecha(i, e.target.value)} />
+              <button type="button" onClick={() => quitarFecha(i)} aria-label="Quitar">✕</button>
             </div>
           ))}
-          <button type="button" className="crm-btn crm-btn--ghost" onClick={addLink}>+ Agregar imagen</button>
+          <button type="button" className="crm-btn crm-btn--ghost" onClick={addFecha}>+ Agregar otra fecha</button>
+        </div>
+        <div className="crm-form__drive">
+          <span>Archivos (link de Drive o de cualquier otra nube)</span>
+          {form.archivos.map((archivo, i) => (
+            <div key={i} className="crm-form__drive-row">
+              <input
+                value={archivo.nombre}
+                onChange={(e) => setArchivo(i, 'nombre', e.target.value)}
+                placeholder="Nombre (opcional)"
+                className="crm-form__archivo-nombre"
+              />
+              <input
+                value={archivo.url}
+                onChange={(e) => setArchivo(i, 'url', e.target.value)}
+                placeholder="https://drive.google.com/file/d/... o cualquier link"
+              />
+              {archivo.url && <ArchivoPreview archivo={archivo} />}
+              <button type="button" onClick={() => quitarArchivo(i)} aria-label="Quitar">✕</button>
+            </div>
+          ))}
+          <button type="button" className="crm-btn crm-btn--ghost" onClick={addArchivo}>+ Agregar archivo</button>
         </div>
         <button type="submit" className="crm-btn" disabled={guardando}>
           {guardando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear pieza'}

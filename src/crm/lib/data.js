@@ -36,12 +36,12 @@ export async function obtenerPieza(pieceId) {
 }
 
 export async function crearPieza({
-  clientId, title, copy, driveLinks, origin = 'directo', requestId = null, createdBy,
-  status = 'en_diseno', scheduledDate = null,
+  clientId, title, copy, archivos, origin = 'directo', requestId = null, createdBy,
+  status = 'en_diseno', scheduledDates = [],
 }) {
   return addDoc(collection(db, 'pieces'), {
-    clientId, title, copy, driveLinks: driveLinks || [],
-    status, scheduledDate: scheduledDate || null, origin, requestId,
+    clientId, title, copy, archivos: archivos || [],
+    status, scheduledDates: [...scheduledDates].sort(), origin, requestId,
     createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   })
 }
@@ -95,8 +95,17 @@ export async function crearComentario({ pieceId, authorUid, authorName, authorRo
 export const ESTADOS = [
   { id: 'en_diseno', label: 'En diseño' },
   { id: 'en_revision', label: 'En revisión' },
+  { id: 'cambios_solicitados', label: 'Cambios solicitados' },
   { id: 'aprobado', label: 'Aprobado' },
+  { id: 'programado', label: 'Programado' },
   { id: 'publicado', label: 'Publicado' },
 ]
+
+// El cliente sólo puede mover su propia pieza entre estos dos estados
+// (ver firestore.rules: sólo se le permite tocar el campo "status" y sólo con estos valores).
+export async function responderComoCliente(pieceId, status) {
+  if (status !== 'aprobado' && status !== 'cambios_solicitados') throw new Error('Estado inválido para el cliente')
+  return updateDoc(doc(db, 'pieces', pieceId), { status, updatedAt: serverTimestamp() })
+}
 
 export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id

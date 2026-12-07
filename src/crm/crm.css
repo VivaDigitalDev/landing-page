@@ -15,7 +15,10 @@
   background: var(--crm-crema);
   min-height: 100vh;
 }
-#crm-root a { color: inherit; text-decoration: none; }
+/* :not(.crm-btn) para que esta regla (con el peso extra del #crm-root) no le gane
+   al color blanco de los botones que en realidad son <Link> (ej. "+ Nueva pieza", "Editar"). */
+#crm-root a:not(.crm-btn) { color: inherit; text-decoration: none; }
+#crm-root a.crm-btn { text-decoration: none; }
 #crm-root button { font-family: inherit; cursor: pointer; }
 #crm-root input, #crm-root textarea, #crm-root select {
   font-family: inherit; font-size: 15px; padding: 9px 11px;
@@ -33,10 +36,21 @@
 .crm-login__brand { font-weight: 800; color: var(--crm-bordo); letter-spacing: -0.02em; font-size: 20px; }
 .crm-login__card h1 { font-size: 20px; margin: 0 0 6px; }
 .crm-login__card label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6b5a63; }
-.crm-login__card button {
+.crm-login__card button[type="submit"] {
   background: var(--crm-bordo); color: #fff; border: none; border-radius: 8px; padding: 11px; font-weight: 600;
 }
 .crm-login__error { color: var(--crm-rojo); font-size: 13px; margin: 0; }
+.crm-login__aviso { color: #166a3e; font-size: 13px; margin: 0; }
+.crm-login__contrasena { position: relative; display: flex; }
+.crm-login__contrasena input { padding-right: 40px; }
+.crm-login__ver-contrasena {
+  position: absolute; right: 2px; top: 2px; bottom: 2px; width: 36px; background: none; border: none;
+  font-size: 16px; display: grid; place-items: center;
+}
+.crm-login__olvide {
+  background: none; border: none; color: var(--crm-bordo); font-size: 13px; text-align: left;
+  text-decoration: underline; padding: 0; align-self: flex-start;
+}
 
 /* --- layout --- */
 .crm__topbar {
@@ -56,7 +70,12 @@
 .crm-page--angosta { max-width: 640px; }
 .crm-muted { color: #8a7a82; font-size: 13px; }
 .crm-aviso { background: #fff3f6; border: 1px solid var(--crm-rosa); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.crm-aviso--alerta { background: #fff4e5; border-color: #e8a94a; color: #7a4a00; }
+.crm-card__alerta { font-size: 11px; color: #7a4a00; }
 .crm-copy { white-space: pre-wrap; background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 14px; }
+.crm-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.crm-estado-select { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b5a63; max-width: 260px; }
+.crm-estado-select select { width: auto; flex: 1; font-weight: 600; color: var(--crm-texto); }
 
 /* --- botones --- */
 .crm-btn {
@@ -68,7 +87,7 @@
 .crm-btn--peligro { background: var(--crm-rojo); }
 
 /* --- kanban --- */
-.crm-board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 16px; overflow-x: auto; }
+.crm-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
 .crm-board__col h2 { font-size: 14px; margin: 0 0 10px; }
 .crm-card {
   display: flex; flex-direction: column; gap: 4px; background: var(--crm-fondo-card); border: 1px solid var(--crm-borde);
@@ -80,7 +99,9 @@
 .crm-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eee; }
 .crm-badge--en_diseno { background: #e8e1ff; color: #4b3b9e; }
 .crm-badge--en_revision { background: #ffe9c7; color: #8a5a00; }
+.crm-badge--cambios_solicitados { background: #ffdad6; color: #8f1d12; }
 .crm-badge--aprobado { background: #d9f2e2; color: #166a3e; }
+.crm-badge--programado { background: #d6e8ff; color: #0a4a8f; }
 .crm-badge--publicado { background: var(--crm-bordo); color: #fff; }
 
 /* --- forms --- */
@@ -90,12 +111,19 @@
 .crm-form__drive-row { display: flex; align-items: center; gap: 8px; }
 .crm-form__drive-row input { flex: 1; }
 .crm-form__drive-row button { background: none; border: none; color: var(--crm-rojo); font-size: 16px; }
+.crm-form__archivo-nombre { flex: 0.6 !important; }
 
 /* --- drive thumbs / galería --- */
 .crm-galeria { display: flex; gap: 10px; flex-wrap: wrap; }
 .crm-thumb { display: block; width: 110px; height: 110px; border-radius: 10px; overflow: hidden; border: 1px solid var(--crm-borde); flex-shrink: 0; }
 .crm-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .crm-thumb--roto { display: grid; place-items: center; font-size: 11px; color: var(--crm-rojo); text-align: center; padding: 6px; }
+.crm-thumb--archivo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--crm-rosa); text-align: center; padding: 8px;
+}
+.crm-thumb__icono { font-size: 24px; }
+.crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
 /* --- comentarios --- */
 .crm-comentarios { margin-top: 24px; border-top: 1px solid var(--crm-borde); padding-top: 16px; }
@@ -114,15 +142,25 @@
 /* --- calendario --- */
 .crm-cal__header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .crm-cal__header button { background: #fff; border: 1px solid var(--crm-borde); border-radius: 6px; width: 28px; height: 28px; }
-.crm-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.crm-cal__aviso {
+  display: flex; align-items: center; gap: 10px; background: #fff3f6; border: 1px solid var(--crm-rosa);
+  border-radius: 8px; padding: 8px 14px; font-size: 13px; margin-bottom: 10px;
+}
+.crm-cal__aviso-deshacer { background: none; border: none; color: var(--crm-bordo); font-weight: 600; text-decoration: underline; padding: 0; }
+/* Contiene el scroll horizontal acá en vez de en toda la página: así el mes y las flechas
+   quedan siempre visibles, y los nombres de los días se mueven junto con las celdas. */
+.crm-cal__body { overflow-x: auto; }
+.crm-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; min-width: 100%; }
 .crm-cal__grid--dias { margin-bottom: 4px; }
 .crm-cal__dia-nombre { text-align: center; font-size: 12px; color: #8a7a82; }
-.crm-cal__celda { min-height: 80px; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+.crm-cal__celda { min-height: 80px; min-width: 0; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
 .crm-cal__celda--vacia { background: transparent; border: none; }
+.crm-cal__celda--sobre { background: var(--crm-rosa); border-color: var(--crm-bordo); }
 .crm-cal__num { font-size: 12px; color: #8a7a82; }
 .crm-cal__item {
-  background: var(--crm-rosa); color: #4b1430; border: none; border-radius: 5px; padding: 3px 5px;
-  font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: block; width: 100%; background: var(--crm-rosa); color: #4b1430; border: none; border-radius: 5px;
+  padding: 3px 5px; font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; cursor: grab; max-width: 100%;
 }
 
 /* --- feed preview --- */

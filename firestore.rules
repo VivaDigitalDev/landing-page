@@ -31,9 +31,17 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    function esRespuestaDeCliente() {
+      return isOwnClient(resource.data.clientId)
+        && resource.data.status == 'en_revision'
+        && (request.resource.data.status == 'aprobado' || request.resource.data.status == 'cambios_solicitados')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+    }
+
     match /pieces/{pieceId} {
       allow read: if puedeVerCliente(resource.data.clientId);
-      allow write: if isAdmin();
+      allow update: if isAdmin() || esRespuestaDeCliente();
+      allow create, delete: if isAdmin();
     }
 
     match /comments/{commentId} {
