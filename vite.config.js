@@ -32,6 +32,11 @@ const ssrInDev = () => ({
 
 export default defineConfig({
   base: '/',
-  build: { assetsDir: '_app' },
+  build: {
+    assetsDir: '_app',
+    // index.html: la home estática (prerenderizada arriba). crm/index.html: la app del CRM,
+    // un bundle de React aparte que corre 100% en el navegador (login de clientes, piezas, etc).
+    rollupOptions: { input: { main: 'index.html', crm: 'crm/index.html' } },
+  },
   plugins: [react(), ssrInDev()],
 })

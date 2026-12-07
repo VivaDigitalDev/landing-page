@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Reglas del CRM. Sólo una admin (role == 'admin') puede crear clientes y usuarios
+// nuevos, siempre desde una sesión ya logueada como admin — así se evita necesitar
+// una Service Account (la política de la organización no permite generar sus claves).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && userDoc().role == 'admin'; }
+    function myClientId() { return signedIn() ? userDoc().clientId : null; }
+    function isOwnClient(clientId) { return signedIn() && userDoc().role == 'client' && myClientId() == clientId; }
+    function puedeVerCliente(clientId) { return isAdmin() || isOwnClient(clientId); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /clients/{clientId} {
+      allow read: if puedeVerCliente(clientId);
+      allow create, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /requests/{reqId} {
+      allow read: if puedeVerCliente(resource.data.clientId);
+      allow create: if puedeVerCliente(request.resource.data.clientId);
+      allow update, delete: if isAdmin();
+    }
+
+    match /pieces/{pieceId} {
+      allow read: if puedeVerCliente(resource.data.clientId);
+      allow write: if isAdmin();
+    }
+
+    match /comments/{commentId} {
+      allow read: if puedeVerCliente(get(/databases/$(database)/documents/pieces/$(resource.data.pieceId)).data.clientId);
+      allow create: if puedeVerCliente(get(/databases/$(database)/documents/pieces/$(request.resource.data.pieceId)).data.clientId)
+                     && request.resource.data.authorUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}
