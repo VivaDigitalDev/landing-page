@@ -33,3 +33,9 @@ El formulario de "Pedí una propuesta" no guarda datos: arma el mensaje y abre W
 
 Cada push a `main` compila y publica en GitHub Pages (`.github/workflows/deploy.yml`).
 En el repo, **Settings → Pages → Source** tiene que estar en **GitHub Actions**.
+
+## CRM de contenido (`/crm/`)
+
+Una app aparte (React + Firebase) para gestionar los pedidos, piezas y revisiones de cada
+cliente, con login propio para vos y para cada cliente. Ver [CRM_SETUP.md](./CRM_SETUP.md)
+para ponerla en marcha con un proyecto de Firebase real.

@@ -1,0 +1,37 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAdminContext } from './AdminShell.jsx'
+import { escucharTodasLasPiezas, ESTADOS } from '../lib/data.js'
+
+export default function Piezas() {
+  const { clientes, clientId } = useAdminContext()
+  const [piezas, setPiezas] = useState([])
+
+  useEffect(() => escucharTodasLasPiezas(setPiezas), [])
+
+  const nombreCliente = (id) => clientes.find((c) => c.id === id)?.name || '—'
+  const visibles = clientId ? piezas.filter((p) => p.clientId === clientId) : piezas
+
+  return (
+    <div className="crm-page">
+      <div className="crm-page__header">
+        <h1>Piezas</h1>
+        <Link className="crm-btn" to="piezas/nueva">+ Nueva pieza</Link>
+      </div>
+      <div className="crm-board">
+        {ESTADOS.map((estado) => (
+          <div key={estado.id} className="crm-board__col">
+            <h2>{estado.label} <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span></h2>
+            {visibles.filter((p) => p.status === estado.id).map((p) => (
+              <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
+                <strong>{p.title}</strong>
+                <span className="crm-muted">{nombreCliente(p.clientId)}</span>
+                {p.scheduledDate && <span className="crm-card__fecha">{p.scheduledDate}</span>}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

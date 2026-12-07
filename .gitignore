@@ -7,3 +7,14 @@ shots
 .taste-skill/
 .claude/
 originales/
+.npm-cache
+
+# CRM / Firebase: credenciales y estado local, nunca al repo.
+.env
+.env.local
+.firebase
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+scripts/crm/service-account.json
+.crm-emulator-data

@@ -1,0 +1,102 @@
+import {
+  collection, doc, addDoc, updateDoc, deleteDoc, getDoc, getDocs,
+  query, where, orderBy, onSnapshot, serverTimestamp,
+} from 'firebase/firestore'
+import { db } from '../firebaseClient.js'
+
+// --- clientes ---
+export function escucharClientes(cb) {
+  return onSnapshot(query(collection(db, 'clients'), orderBy('name')), (snap) =>
+    cb(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  )
+}
+
+export async function obtenerCliente(clientId) {
+  const snap = await getDoc(doc(db, 'clients', clientId))
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null
+}
+
+// --- piezas ---
+const PIEZAS_POR_CLIENTE = (clientId) =>
+  query(collection(db, 'pieces'), where('clientId', '==', clientId), orderBy('createdAt', 'desc'))
+
+export function escucharPiezasDeCliente(clientId, cb) {
+  return onSnapshot(PIEZAS_POR_CLIENTE(clientId), (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+}
+
+export function escucharTodasLasPiezas(cb) {
+  return onSnapshot(query(collection(db, 'pieces'), orderBy('createdAt', 'desc')), (snap) =>
+    cb(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  )
+}
+
+export async function obtenerPieza(pieceId) {
+  const snap = await getDoc(doc(db, 'pieces', pieceId))
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null
+}
+
+export async function crearPieza({
+  clientId, title, copy, driveLinks, origin = 'directo', requestId = null, createdBy,
+  status = 'en_diseno', scheduledDate = null,
+}) {
+  return addDoc(collection(db, 'pieces'), {
+    clientId, title, copy, driveLinks: driveLinks || [],
+    status, scheduledDate: scheduledDate || null, origin, requestId,
+    createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+  })
+}
+
+export async function actualizarPieza(pieceId, cambios) {
+  return updateDoc(doc(db, 'pieces', pieceId), { ...cambios, updatedAt: serverTimestamp() })
+}
+
+export async function borrarPieza(pieceId) {
+  return deleteDoc(doc(db, 'pieces', pieceId))
+}
+
+// --- solicitudes (pedidos de los clientes) ---
+export function escucharSolicitudesDeCliente(clientId, cb) {
+  return onSnapshot(
+    query(collection(db, 'requests'), where('clientId', '==', clientId), orderBy('createdAt', 'desc')),
+    (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  )
+}
+
+export function escucharTodasLasSolicitudes(cb) {
+  return onSnapshot(query(collection(db, 'requests'), orderBy('createdAt', 'desc')), (snap) =>
+    cb(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  )
+}
+
+export async function crearSolicitud({ clientId, texto, mesObjetivo, createdBy }) {
+  return addDoc(collection(db, 'requests'), {
+    clientId, texto, mesObjetivo, status: 'pendiente', createdBy, createdAt: serverTimestamp(),
+  })
+}
+
+export async function actualizarSolicitud(reqId, cambios) {
+  return updateDoc(doc(db, 'requests', reqId), cambios)
+}
+
+// --- comentarios de una pieza (ronda de revisión) ---
+export function escucharComentarios(pieceId, cb) {
+  return onSnapshot(
+    query(collection(db, 'comments'), where('pieceId', '==', pieceId), orderBy('createdAt', 'asc')),
+    (snap) => cb(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+  )
+}
+
+export async function crearComentario({ pieceId, authorUid, authorName, authorRole, text }) {
+  return addDoc(collection(db, 'comments'), {
+    pieceId, authorUid, authorName, authorRole, text, createdAt: serverTimestamp(),
+  })
+}
+
+export const ESTADOS = [
+  { id: 'en_diseno', label: 'En diseño' },
+  { id: 'en_revision', label: 'En revisión' },
+  { id: 'aprobado', label: 'Aprobado' },
+  { id: 'publicado', label: 'Publicado' },
+]
+
+export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id
