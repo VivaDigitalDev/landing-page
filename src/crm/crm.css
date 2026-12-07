@@ -81,6 +81,7 @@
 .crm-badge--en_diseno { background: #e8e1ff; color: #4b3b9e; }
 .crm-badge--en_revision { background: #ffe9c7; color: #8a5a00; }
 .crm-badge--aprobado { background: #d9f2e2; color: #166a3e; }
+.crm-badge--programado { background: #d6e8ff; color: #0a4a8f; }
 .crm-badge--publicado { background: var(--crm-bordo); color: #fff; }
 
 /* --- forms --- */
@@ -90,12 +91,19 @@
 .crm-form__drive-row { display: flex; align-items: center; gap: 8px; }
 .crm-form__drive-row input { flex: 1; }
 .crm-form__drive-row button { background: none; border: none; color: var(--crm-rojo); font-size: 16px; }
+.crm-form__archivo-nombre { flex: 0.6 !important; }
 
 /* --- drive thumbs / galería --- */
 .crm-galeria { display: flex; gap: 10px; flex-wrap: wrap; }
 .crm-thumb { display: block; width: 110px; height: 110px; border-radius: 10px; overflow: hidden; border: 1px solid var(--crm-borde); flex-shrink: 0; }
 .crm-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .crm-thumb--roto { display: grid; place-items: center; font-size: 11px; color: var(--crm-rojo); text-align: center; padding: 6px; }
+.crm-thumb--archivo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--crm-rosa); text-align: center; padding: 8px;
+}
+.crm-thumb__icono { font-size: 24px; }
+.crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
 /* --- comentarios --- */
 .crm-comentarios { margin-top: 24px; border-top: 1px solid var(--crm-borde); padding-top: 16px; }
@@ -119,10 +127,17 @@
 .crm-cal__dia-nombre { text-align: center; font-size: 12px; color: #8a7a82; }
 .crm-cal__celda { min-height: 80px; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
 .crm-cal__celda--vacia { background: transparent; border: none; }
+.crm-cal__celda--sobre { background: var(--crm-rosa); border-color: var(--crm-bordo); }
 .crm-cal__num { font-size: 12px; color: #8a7a82; }
+.crm-cal__item-wrap { display: flex; flex-direction: column; gap: 2px; }
 .crm-cal__item {
   background: var(--crm-rosa); color: #4b1430; border: none; border-radius: 5px; padding: 3px 5px;
   font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: grab;
+}
+.crm-cal__item-status {
+  font-size: 9px; border: 1px solid var(--crm-borde); border-radius: 4px; padding: 1px 2px; background: #fff;
+  max-width: 100%;
 }
 
 /* --- feed preview --- */

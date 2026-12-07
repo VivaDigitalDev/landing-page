@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { obtenerPieza, obtenerCliente, borrarPieza } from '../lib/data.js'
 import { useNavigate } from 'react-router-dom'
 import EstadoBadge from '../components/EstadoBadge.jsx'
-import DriveThumb from '../components/DriveThumb.jsx'
+import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
 
 export default function PiezaDetalle() {
@@ -37,9 +37,9 @@ export default function PiezaDetalle() {
         <EstadoBadge estado={pieza.status} />
       </div>
       {pieza.copy && <p className="crm-copy">{pieza.copy}</p>}
-      {pieza.driveLinks?.length > 0 && (
+      {pieza.archivos?.length > 0 && (
         <div className="crm-galeria">
-          {pieza.driveLinks.map((l, i) => <DriveThumb key={i} link={l} alt={pieza.title} />)}
+          {pieza.archivos.map((a, i) => <ArchivoPreview key={i} archivo={a} alt={pieza.title} />)}
         </div>
       )}
       {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}

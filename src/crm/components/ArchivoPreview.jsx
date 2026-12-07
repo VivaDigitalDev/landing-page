@@ -1,0 +1,33 @@
+import { miniaturaDeDrive, linkVerEnDrive } from '../lib/drive.js'
+
+const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
+
+function extensionDe(nombre) {
+  return (nombre || '').split('.').pop()?.toLowerCase()
+}
+
+// archivo: { url, nombre? }. Si el link es de Google Drive, muestra la miniatura real.
+// Si no (ej. un link a una carpeta compartida de otra nube), muestra una tarjeta liviana
+// con el nombre del archivo que lleva al link, sin descargar ni pesar la página.
+export default function ArchivoPreview({ archivo, alt = '' }) {
+  const { url, nombre } = archivo
+  const miniatura = miniaturaDeDrive(url)
+
+  if (miniatura) {
+    return (
+      <a className="crm-thumb" href={linkVerEnDrive(url)} target="_blank" rel="noreferrer">
+        <img src={miniatura} alt={alt} loading="lazy" />
+      </a>
+    )
+  }
+
+  if (!url) return <div className="crm-thumb crm-thumb--roto">Link inválido</div>
+
+  const esVideo = VIDEO_EXT.includes(extensionDe(nombre))
+  return (
+    <a className="crm-thumb crm-thumb--archivo" href={url} target="_blank" rel="noreferrer" title={nombre || url}>
+      <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
+      <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
+    </a>
+  )
+}

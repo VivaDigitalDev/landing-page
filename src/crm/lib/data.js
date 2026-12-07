@@ -36,11 +36,11 @@ export async function obtenerPieza(pieceId) {
 }
 
 export async function crearPieza({
-  clientId, title, copy, driveLinks, origin = 'directo', requestId = null, createdBy,
+  clientId, title, copy, archivos, origin = 'directo', requestId = null, createdBy,
   status = 'en_diseno', scheduledDates = [],
 }) {
   return addDoc(collection(db, 'pieces'), {
-    clientId, title, copy, driveLinks: driveLinks || [],
+    clientId, title, copy, archivos: archivos || [],
     status, scheduledDates: [...scheduledDates].sort(), origin, requestId,
     createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   })
@@ -96,6 +96,7 @@ export const ESTADOS = [
   { id: 'en_diseno', label: 'En diseño' },
   { id: 'en_revision', label: 'En revisión' },
   { id: 'aprobado', label: 'Aprobado' },
+  { id: 'programado', label: 'Programado' },
   { id: 'publicado', label: 'Publicado' },
 ]
 

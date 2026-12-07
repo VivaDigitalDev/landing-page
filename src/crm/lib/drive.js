@@ -7,8 +7,16 @@ const PATRONES = [
   /\/d\/([^/]+)/, // variantes cortas
 ]
 
+function esLinkDeDrive(link) {
+  try {
+    return /(^|\.)(drive|docs)\.google\.com$/.test(new URL(link).hostname)
+  } catch {
+    return false
+  }
+}
+
 export function idDeDriveLink(link) {
-  if (!link) return null
+  if (!link || !esLinkDeDrive(link)) return null
   for (const re of PATRONES) {
     const m = link.match(re)
     if (m) return m[1]

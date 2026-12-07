@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import EstadoBadge from './EstadoBadge.jsx'
+import { actualizarPieza, ESTADOS } from '../lib/data.js'
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -10,9 +10,13 @@ const DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 // piezas: [{ id, title, status, scheduledDates: ['YYYY-MM-DD', ...], clientName? }]
 // Una pieza que se repite varias veces en el mes aparece en cada una de sus fechas,
 // pero sigue siendo una sola pieza: se edita y revisa una sola vez.
-export default function Calendario({ piezas, onSelect }) {
+// editable: habilita arrastrar una pieza a otra fecha y cambiarle el estado al toque
+// (solo en el calendario del admin; el del cliente queda de solo lectura).
+export default function Calendario({ piezas, onSelect, editable = false }) {
   const hoy = new Date()
   const [cursor, setCursor] = useState(new Date(hoy.getFullYear(), hoy.getMonth(), 1))
+  const [arrastrando, setArrastrando] = useState(null) // { pieceId, fechaOrigen }
+  const [sobreCelda, setSobreCelda] = useState(null)
 
   const porDia = useMemo(() => {
     const map = {}
@@ -34,6 +38,21 @@ export default function Calendario({ piezas, onSelect }) {
     return `${cursor.getFullYear()}-${mm}-${dd}`
   }
 
+  async function soltarEnFecha(fechaDestino) {
+    const actual = arrastrando
+    setArrastrando(null)
+    setSobreCelda(null)
+    if (!actual || actual.fechaOrigen === fechaDestino) return
+    const pieza = piezas.find((p) => p.id === actual.pieceId)
+    if (!pieza) return
+    const nuevas = [...new Set((pieza.scheduledDates || []).map((f) => (f === actual.fechaOrigen ? fechaDestino : f)))].sort()
+    await actualizarPieza(actual.pieceId, { scheduledDates: nuevas })
+  }
+
+  async function cambiarEstado(pieceId, status) {
+    await actualizarPieza(pieceId, { status })
+  }
+
   return (
     <div className="crm-cal">
       <div className="crm-cal__header">
@@ -50,12 +69,37 @@ export default function Calendario({ piezas, onSelect }) {
           const iso = fechaISO(dia)
           const items = porDia[iso] || []
           return (
-            <div key={i} className="crm-cal__celda">
+            <div
+              key={i}
+              className={`crm-cal__celda ${editable && sobreCelda === iso ? 'crm-cal__celda--sobre' : ''}`}
+              onDragOver={editable ? (e) => { e.preventDefault(); setSobreCelda(iso) } : undefined}
+              onDragLeave={editable ? () => setSobreCelda((s) => (s === iso ? null : s)) : undefined}
+              onDrop={editable ? (e) => { e.preventDefault(); soltarEnFecha(iso) } : undefined}
+            >
               <span className="crm-cal__num">{dia}</span>
               {items.map((p) => (
-                <button key={p.id} className="crm-cal__item" onClick={() => onSelect?.(p)} title={p.title}>
-                  {p.clientName ? `${p.clientName}: ` : ''}{p.title}
-                </button>
+                <div key={p.id} className="crm-cal__item-wrap">
+                  <button
+                    className="crm-cal__item"
+                    draggable={editable}
+                    onDragStart={editable ? () => setArrastrando({ pieceId: p.id, fechaOrigen: iso }) : undefined}
+                    onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
+                    onClick={() => onSelect?.(p)}
+                    title={p.title}
+                  >
+                    {p.clientName ? `${p.clientName}: ` : ''}{p.title}
+                  </button>
+                  {editable && (
+                    <select
+                      className="crm-cal__item-status"
+                      value={p.status}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => cambiarEstado(p.id, e.target.value)}
+                    >
+                      {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
+                    </select>
+                  )}
+                </div>
               ))}
             </div>
           )
