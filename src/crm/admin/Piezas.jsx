@@ -43,6 +43,9 @@ export default function Piezas() {
                     {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
                   </span>
                 )}
+                {!p.archivos?.length && ['aprobado', 'programado', 'publicado'].includes(p.status) && (
+                  <span className="crm-card__alerta">⚠️ Sin archivo</span>
+                )}
               </Link>
             ))}
           </div>

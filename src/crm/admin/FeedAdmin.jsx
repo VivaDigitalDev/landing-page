@@ -17,7 +17,11 @@ export default function FeedAdmin() {
       {!clientId ? (
         <p className="crm-muted">Elegí un cliente arriba para ver cómo quedaría su feed.</p>
       ) : (
-        <FeedPreview piezas={piezas.filter((p) => p.clientId === clientId)} onSelect={(p) => navigate(`/piezas/${p.id}`)} />
+        <FeedPreview
+          piezas={piezas.filter((p) => p.clientId === clientId)}
+          onSelect={(p) => navigate(`/piezas/${p.id}`)}
+          mostrarAvisoSinArchivo
+        />
       )}
     </div>
   )

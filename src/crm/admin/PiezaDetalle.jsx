@@ -42,6 +42,9 @@ export default function PiezaDetalle() {
           {pieza.archivos.map((a, i) => <ArchivoPreview key={i} archivo={a} alt={pieza.title} />)}
         </div>
       )}
+      {!pieza.archivos?.length && ['aprobado', 'programado', 'publicado'].includes(pieza.status) && (
+        <p className="crm-aviso crm-aviso--alerta">⚠️ Sin archivo — no va a aparecer en el Feed.</p>
+      )}
       {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
       <div className="crm-acciones">
         <Link className="crm-btn" to={`/piezas/${id}/editar`}>Editar</Link>

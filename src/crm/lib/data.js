@@ -95,9 +95,17 @@ export async function crearComentario({ pieceId, authorUid, authorName, authorRo
 export const ESTADOS = [
   { id: 'en_diseno', label: 'En diseño' },
   { id: 'en_revision', label: 'En revisión' },
+  { id: 'cambios_solicitados', label: 'Cambios solicitados' },
   { id: 'aprobado', label: 'Aprobado' },
   { id: 'programado', label: 'Programado' },
   { id: 'publicado', label: 'Publicado' },
 ]
+
+// El cliente sólo puede mover su propia pieza entre estos dos estados
+// (ver firestore.rules: sólo se le permite tocar el campo "status" y sólo con estos valores).
+export async function responderComoCliente(pieceId, status) {
+  if (status !== 'aprobado' && status !== 'cambios_solicitados') throw new Error('Estado inválido para el cliente')
+  return updateDoc(doc(db, 'pieces', pieceId), { status, updatedAt: serverTimestamp() })
+}
 
 export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id

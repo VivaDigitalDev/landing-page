@@ -56,7 +56,10 @@
 .crm-page--angosta { max-width: 640px; }
 .crm-muted { color: #8a7a82; font-size: 13px; }
 .crm-aviso { background: #fff3f6; border: 1px solid var(--crm-rosa); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.crm-aviso--alerta { background: #fff4e5; border-color: #e8a94a; color: #7a4a00; }
+.crm-card__alerta { font-size: 11px; color: #7a4a00; }
 .crm-copy { white-space: pre-wrap; background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 14px; }
+.crm-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* --- botones --- */
 .crm-btn {
@@ -68,7 +71,7 @@
 .crm-btn--peligro { background: var(--crm-rojo); }
 
 /* --- kanban --- */
-.crm-board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 16px; overflow-x: auto; }
+.crm-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
 .crm-board__col h2 { font-size: 14px; margin: 0 0 10px; }
 .crm-card {
   display: flex; flex-direction: column; gap: 4px; background: var(--crm-fondo-card); border: 1px solid var(--crm-borde);
@@ -80,6 +83,7 @@
 .crm-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eee; }
 .crm-badge--en_diseno { background: #e8e1ff; color: #4b3b9e; }
 .crm-badge--en_revision { background: #ffe9c7; color: #8a5a00; }
+.crm-badge--cambios_solicitados { background: #ffdad6; color: #8f1d12; }
 .crm-badge--aprobado { background: #d9f2e2; color: #166a3e; }
 .crm-badge--programado { background: #d6e8ff; color: #0a4a8f; }
 .crm-badge--publicado { background: var(--crm-bordo); color: #fff; }
@@ -122,22 +126,30 @@
 /* --- calendario --- */
 .crm-cal__header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .crm-cal__header button { background: #fff; border: 1px solid var(--crm-borde); border-radius: 6px; width: 28px; height: 28px; }
-.crm-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.crm-cal__aviso {
+  display: flex; align-items: center; gap: 10px; background: #fff3f6; border: 1px solid var(--crm-rosa);
+  border-radius: 8px; padding: 8px 14px; font-size: 13px; margin-bottom: 10px;
+}
+.crm-cal__aviso-deshacer { background: none; border: none; color: var(--crm-bordo); font-weight: 600; text-decoration: underline; padding: 0; }
+/* Contiene el scroll horizontal acá en vez de en toda la página: así el mes y las flechas
+   quedan siempre visibles, y los nombres de los días se mueven junto con las celdas. */
+.crm-cal__body { overflow-x: auto; }
+.crm-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; min-width: 100%; }
 .crm-cal__grid--dias { margin-bottom: 4px; }
 .crm-cal__dia-nombre { text-align: center; font-size: 12px; color: #8a7a82; }
-.crm-cal__celda { min-height: 80px; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+.crm-cal__celda { min-height: 80px; min-width: 0; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
 .crm-cal__celda--vacia { background: transparent; border: none; }
 .crm-cal__celda--sobre { background: var(--crm-rosa); border-color: var(--crm-bordo); }
 .crm-cal__num { font-size: 12px; color: #8a7a82; }
-.crm-cal__item-wrap { display: flex; flex-direction: column; gap: 2px; }
+.crm-cal__item-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .crm-cal__item {
   background: var(--crm-rosa); color: #4b1430; border: none; border-radius: 5px; padding: 3px 5px;
   font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  cursor: grab;
+  cursor: grab; max-width: 100%;
 }
 .crm-cal__item-status {
   font-size: 9px; border: 1px solid var(--crm-borde); border-radius: 4px; padding: 1px 2px; background: #fff;
-  max-width: 100%;
+  width: 100%; max-width: 100%;
 }
 
 /* --- feed preview --- */
