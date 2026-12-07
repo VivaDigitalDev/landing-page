@@ -4,7 +4,7 @@ import ArchivoPreview from './ArchivoPreview.jsx'
 // aprobadas/programadas/publicadas, ordenadas por fecha de publicación (las más nuevas arriba).
 // mostrarAvisoSinArchivo: solo en la vista de admin, avisa cuántas piezas aprobadas+ no
 // tienen archivo y por eso no aparecen acá (para el cliente sería ruido, no una acción suya).
-export default function FeedPreview({ piezas, onSelect, mostrarAvisoSinArchivo = false }) {
+export default function FeedPreview({ piezas, mostrarAvisoSinArchivo = false }) {
   const aprobadasOMas = piezas.filter((p) => ['aprobado', 'programado', 'publicado'].includes(p.status))
   const visibles = aprobadasOMas
     .filter((p) => p.archivos?.[0])
@@ -23,10 +23,10 @@ export default function FeedPreview({ piezas, onSelect, mostrarAvisoSinArchivo =
       ) : (
         <div className="crm-feed">
           {visibles.map((p) => (
-            <button key={p.id} className="crm-feed__celda" onClick={() => onSelect?.(p)} title={p.title}>
+            <div key={p.id} className="crm-feed__celda" title={p.title}>
               <ArchivoPreview archivo={p.archivos[0]} alt={p.title} />
               {p.status === 'publicado' && <span className="crm-feed__publicado">Publicado</span>}
-            </button>
+            </div>
           ))}
         </div>
       )}
