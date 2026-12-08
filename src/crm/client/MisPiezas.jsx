@@ -2,17 +2,17 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useClienteContext } from './ClienteShell.jsx'
 import { escucharPiezasDeCliente, ESTADOS } from '../lib/data.js'
-import { mesDeFecha, labelMes } from '../lib/fechas.js'
+import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
 
 export default function MisPiezas() {
   const { clientId } = useClienteContext()
   const [piezas, setPiezas] = useState([])
-  const [mes, setMes] = useState('')
+  const [mes, setMes] = useState(mesActual())
 
   useEffect(() => escucharPiezasDeCliente(clientId, setPiezas), [clientId])
 
   const mesesDisponibles = useMemo(() => {
-    const set = new Set()
+    const set = new Set([mesActual()])
     for (const p of piezas) for (const f of p.scheduledDates || []) set.add(mesDeFecha(f))
     return [...set].sort()
   }, [piezas])
@@ -22,7 +22,7 @@ export default function MisPiezas() {
     <div className="crm-page">
       <div className="crm-page__header">
         <h1>Mis piezas</h1>
-        <select value={mes} onChange={(e) => setMes(e.target.value)}>
+        <select className="crm-mes-select" value={mes} onChange={(e) => setMes(e.target.value)}>
           <option value="">Todos los meses</option>
           {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
         </select>

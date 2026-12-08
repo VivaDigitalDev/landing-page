@@ -76,6 +76,7 @@
 .crm-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
 .crm-estado-select { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b5a63; max-width: 260px; }
 .crm-estado-select select { width: auto; flex: 1; font-weight: 600; color: var(--crm-texto); }
+.crm-mes-select { width: auto; max-width: 220px; flex-shrink: 0; }
 
 /* --- botones --- */
 .crm-btn {
@@ -122,6 +123,11 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   background: var(--crm-rosa); text-align: center; padding: 8px;
 }
+.crm-thumb--carpeta {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: #fff4e5; text-align: center; padding: 8px;
+}
+.crm-thumb--carpeta .crm-thumb__nombre { color: #7a4a00; }
 .crm-thumb__icono { font-size: 24px; }
 .crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
@@ -165,7 +171,7 @@
 
 /* --- feed preview --- */
 .crm-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 480px; }
-.crm-feed__celda { position: relative; border: none; padding: 0; aspect-ratio: 1; background: #ddd; }
+.crm-feed__celda { position: relative; border: none; padding: 0; aspect-ratio: 1; background: #ddd; overflow: hidden; }
 .crm-feed__celda .crm-thumb { width: 100%; height: 100%; border-radius: 0; }
 .crm-feed__publicado {
   position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,.6); color: #fff;
@@ -175,4 +181,26 @@
 @media (max-width: 760px) {
   .crm-board { grid-template-columns: 1fr; }
   .crm__main { padding: 16px; }
+
+  /* La barra de arriba: marca arriba, abajo los links de navegación en una
+     fila que scrollea horizontal (en vez de amontonarse en varias líneas),
+     y por último el selector de cliente + Salir. */
+  .crm__topbar { padding: 12px 16px; }
+  .crm__brand { flex: 1 1 100%; }
+  .crm__nav {
+    flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .crm__selector-cliente { flex: 1 1 auto; max-width: none; }
+
+  /* Título + filtro de mes + botón de acción: el título ocupa su propia fila
+     para que el resto no se achique hasta volverse ilegible. */
+  .crm-page__header { flex-wrap: wrap; }
+  .crm-page__header h1 { flex: 1 1 100%; }
+
+  /* Filas del formulario (archivos, fechas): cada campo en su propia línea
+     en vez de compartir una fila angosta donde no entra nada. */
+  .crm-form__drive-row { flex-wrap: wrap; }
+  .crm-form__drive-row input { flex: 1 1 100% !important; }
+  .crm-form__drive-row button { margin-left: auto; }
 }

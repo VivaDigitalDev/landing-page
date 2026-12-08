@@ -11,3 +11,9 @@ export const labelMes = (anioMes) => {
   const [anio, mes] = anioMes.split('-')
   return `${MESES[Number(mes) - 1]} ${anio}`
 }
+
+// Mes actual en formato 'YYYY-MM', para que los filtros arranquen mostrando el mes en curso.
+export const mesActual = () => {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}

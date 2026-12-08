@@ -2,18 +2,18 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { escucharTodasLasPiezas, ESTADOS } from '../lib/data.js'
-import { mesDeFecha, labelMes } from '../lib/fechas.js'
+import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
 
 export default function Piezas() {
   const { clientes, clientId } = useAdminContext()
   const [piezas, setPiezas] = useState([])
-  const [mes, setMes] = useState('')
+  const [mes, setMes] = useState(mesActual())
 
   useEffect(() => escucharTodasLasPiezas(setPiezas), [])
 
   const nombreCliente = (id) => clientes.find((c) => c.id === id)?.name || '—'
   const mesesDisponibles = useMemo(() => {
-    const set = new Set()
+    const set = new Set([mesActual()])
     for (const p of piezas) for (const f of p.scheduledDates || []) set.add(mesDeFecha(f))
     return [...set].sort()
   }, [piezas])
@@ -24,7 +24,7 @@ export default function Piezas() {
     <div className="crm-page">
       <div className="crm-page__header">
         <h1>Piezas</h1>
-        <select value={mes} onChange={(e) => setMes(e.target.value)}>
+        <select className="crm-mes-select" value={mes} onChange={(e) => setMes(e.target.value)}>
           <option value="">Todos los meses</option>
           {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
         </select>
