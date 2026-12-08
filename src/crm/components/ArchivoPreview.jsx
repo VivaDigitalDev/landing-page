@@ -1,4 +1,4 @@
-import { miniaturaDeDrive, linkVerEnDrive } from '../lib/drive.js'
+import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta } from '../lib/drive.js'
 
 const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
 
@@ -11,6 +11,22 @@ function extensionDe(nombre) {
 // con el nombre del archivo que lleva al link, sin descargar ni pesar la página.
 export default function ArchivoPreview({ archivo, alt = '' }) {
   const { url, nombre } = archivo
+
+  if (!url) return <div className="crm-thumb crm-thumb--roto">Link inválido</div>
+
+  if (esLinkDeCarpeta(url)) {
+    return (
+      <a
+        className="crm-thumb crm-thumb--carpeta"
+        href={url} target="_blank" rel="noreferrer"
+        title="Este link abre una carpeta entera, no este archivo puntual"
+      >
+        <span className="crm-thumb__icono">⚠️</span>
+        <span className="crm-thumb__nombre">Es un link de carpeta, no del archivo. Hay que cambiarlo.</span>
+      </a>
+    )
+  }
+
   const miniatura = miniaturaDeDrive(url)
 
   if (miniatura) {
@@ -20,8 +36,6 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
       </a>
     )
   }
-
-  if (!url) return <div className="crm-thumb crm-thumb--roto">Link inválido</div>
 
   const esVideo = VIDEO_EXT.includes(extensionDe(nombre))
   return (

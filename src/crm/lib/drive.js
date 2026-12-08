@@ -33,3 +33,18 @@ export function linkVerEnDrive(link) {
   const id = idDeDriveLink(link)
   return id ? `https://drive.google.com/file/d/${id}/view` : link
 }
+
+// Detecta los casos conocidos de "pegaron el link de la carpeta entera, no el del
+// archivo puntual" (Drive y el NAS Ugreen/ug.link). No cubre todas las nubes posibles:
+// es un aviso para los casos más comunes, no una garantía.
+export function esLinkDeCarpeta(link) {
+  if (!link) return false
+  try {
+    const u = new URL(link)
+    if (esLinkDeDrive(link)) return u.pathname.includes('/folders/')
+    if (/(^|\.)ug\.link$/.test(u.hostname)) return /share-list/.test(u.pathname + u.search)
+    return false
+  } catch {
+    return false
+  }
+}

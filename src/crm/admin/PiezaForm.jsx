@@ -107,7 +107,11 @@ export default function PiezaForm() {
           <button type="button" className="crm-btn crm-btn--ghost" onClick={addFecha}>+ Agregar otra fecha</button>
         </div>
         <div className="crm-form__drive">
-          <span>Archivos (link de Drive o de cualquier otra nube)</span>
+          <span>
+            Archivos (link de Drive o de cualquier otra nube)
+            <br />
+            <small className="crm-muted">Pegá el link de ese archivo puntual, no el de la carpeta que lo contiene.</small>
+          </span>
           {form.archivos.map((archivo, i) => (
             <div key={i} className="crm-form__drive-row">
               <input
