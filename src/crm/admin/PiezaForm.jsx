@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { useAuth } from '../AuthContext.jsx'
-import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS } from '../lib/data.js'
+import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS, DESTINOS, destinoDePieza } from '../lib/data.js'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 
 export default function PiezaForm() {
@@ -20,6 +20,7 @@ export default function PiezaForm() {
     archivos: [{ nombre: '', url: '' }],
     status: 'en_diseno',
     scheduledDates: [''],
+    destino: ['feed'],
     origin: params.get('requestId') ? 'solicitud' : 'directo',
     requestId: params.get('requestId') || null,
   })
@@ -33,6 +34,7 @@ export default function PiezaForm() {
         ...p,
         archivos: p.archivos?.length ? p.archivos : [{ nombre: '', url: '' }],
         scheduledDates: p.scheduledDates?.length ? p.scheduledDates : [''],
+        destino: destinoDePieza(p),
       })
       setCargando(false)
     })
@@ -43,6 +45,12 @@ export default function PiezaForm() {
     setForm((f) => ({ ...f, archivos: f.archivos.map((a, j) => (j === i ? { ...a, [campo]: valor } : a)) }))
   const addArchivo = () => setForm((f) => ({ ...f, archivos: [...f.archivos, { nombre: '', url: '' }] }))
   const quitarArchivo = (i) => setForm((f) => ({ ...f, archivos: f.archivos.filter((_, j) => j !== i) }))
+
+  const toggleDestino = (id) => setForm((f) => {
+    const activo = f.destino.includes(id)
+    if (activo && f.destino.length === 1) return f // tiene que quedar al menos uno marcado
+    return { ...f, destino: activo ? f.destino.filter((d) => d !== id) : [...f.destino, id] }
+  })
 
   const setFecha = (i, valor) => setForm((f) => ({ ...f, scheduledDates: f.scheduledDates.map((d, j) => (j === i ? valor : d)) }))
   const addFecha = () => setForm((f) => ({ ...f, scheduledDates: [...f.scheduledDates, ''] }))
@@ -96,6 +104,21 @@ export default function PiezaForm() {
             {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
           </select>
         </label>
+        <div className="crm-form__drive">
+          <span>Va a</span>
+          <div className="crm-checks">
+            {DESTINOS.map((d) => (
+              <label key={d.id} className="crm-checks__item">
+                <input
+                  type="checkbox"
+                  checked={form.destino.includes(d.id)}
+                  onChange={() => toggleDestino(d.id)}
+                />
+                {d.label}
+              </label>
+            ))}
+          </div>
+        </div>
         <div className="crm-form__drive">
           <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
           {form.scheduledDates.map((fecha, i) => (
