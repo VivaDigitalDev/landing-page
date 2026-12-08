@@ -105,22 +105,21 @@ export default function PiezaForm() {
           </select>
         </label>
         <div className="crm-form__drive">
-          <span>Va a</span>
-          <div className="crm-checks">
-            {DESTINOS.map((d) => (
-              <label key={d.id} className="crm-checks__item">
-                <input
-                  type="checkbox"
-                  checked={form.destino.includes(d.id)}
-                  onChange={() => toggleDestino(d.id)}
-                />
-                {d.label}
-              </label>
-            ))}
+          <div className="crm-form__fecha-header">
+            <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
+            <div className="crm-checks">
+              {DESTINOS.map((d) => (
+                <label key={d.id} className="crm-checks__item">
+                  <input
+                    type="checkbox"
+                    checked={form.destino.includes(d.id)}
+                    onChange={() => toggleDestino(d.id)}
+                  />
+                  {d.label}
+                </label>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="crm-form__drive">
-          <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
           {form.scheduledDates.map((fecha, i) => (
             <div key={i} className="crm-form__drive-row">
               <input type="date" value={fecha} onChange={(e) => setFecha(i, e.target.value)} />
