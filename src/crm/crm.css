@@ -24,6 +24,7 @@
   font-family: inherit; font-size: 15px; padding: 9px 11px;
   border: 1px solid var(--crm-borde); border-radius: 8px; background: #fff; width: 100%;
 }
+#crm-root input[type="checkbox"] { width: auto; padding: 0; }
 
 .crm-loading { display: grid; place-items: center; height: 100vh; font-size: 18px; color: var(--crm-bordo); }
 
@@ -113,6 +114,8 @@
 .crm-form__drive-row input { flex: 1; }
 .crm-form__drive-row button { background: none; border: none; color: var(--crm-rojo); font-size: 16px; }
 .crm-form__archivo-nombre { flex: 0.6 !important; }
+.crm-checks { display: flex; gap: 16px; }
+.crm-checks__item { flex-direction: row !important; align-items: center; gap: 6px; font-size: 14px !important; color: var(--crm-texto) !important; }
 
 /* --- drive thumbs / galería --- */
 .crm-galeria { display: flex; gap: 10px; flex-wrap: wrap; }

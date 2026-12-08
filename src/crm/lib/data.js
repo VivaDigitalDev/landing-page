@@ -37,11 +37,11 @@ export async function obtenerPieza(pieceId) {
 
 export async function crearPieza({
   clientId, title, copy, archivos, origin = 'directo', requestId = null, createdBy,
-  status = 'en_diseno', scheduledDates = [],
+  status = 'en_diseno', scheduledDates = [], destino = ['feed'],
 }) {
   return addDoc(collection(db, 'pieces'), {
     clientId, title, copy, archivos: archivos || [],
-    status, scheduledDates: [...scheduledDates].sort(), origin, requestId,
+    status, scheduledDates: [...scheduledDates].sort(), origin, requestId, destino,
     createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   })
 }
@@ -109,3 +109,12 @@ export async function responderComoCliente(pieceId, status) {
 }
 
 export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id
+
+export const DESTINOS = [
+  { id: 'feed', label: 'Feed' },
+  { id: 'historia', label: 'Historia' },
+]
+
+// Las piezas de antes de este campo no tienen "destino" guardado: las tratamos
+// como si fueran solo para el Feed, que es el único destino que existía entonces.
+export const destinoDePieza = (p) => (p.destino?.length ? p.destino : ['feed'])
