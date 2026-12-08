@@ -116,6 +116,7 @@
 .crm-form__archivo-nombre { flex: 0.6 !important; }
 .crm-checks { display: flex; gap: 16px; }
 .crm-checks__item { flex-direction: row !important; align-items: center; gap: 6px; font-size: 14px !important; color: var(--crm-texto) !important; }
+.crm-form__fecha-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* --- drive thumbs / galería --- */
 .crm-galeria { display: flex; gap: 10px; flex-wrap: wrap; }
