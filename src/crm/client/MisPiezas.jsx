@@ -16,7 +16,11 @@ export default function MisPiezas() {
     for (const p of piezas) for (const f of p.scheduledDates || []) set.add(mesDeFecha(f))
     return [...set].sort()
   }, [piezas])
-  const visibles = mes ? piezas.filter((p) => (p.scheduledDates || []).some((f) => mesDeFecha(f) === mes)) : piezas
+  // Una pieza sin fecha todavía no tiene mes al que pertenecer: no la escondemos
+  // detrás del filtro, porque no es "de otro mes", es que todavía no se programó.
+  const visibles = mes
+    ? piezas.filter((p) => !p.scheduledDates?.length || p.scheduledDates.some((f) => mesDeFecha(f) === mes))
+    : piezas
 
   return (
     <div className="crm-page">
@@ -30,7 +34,10 @@ export default function MisPiezas() {
       <div className="crm-board">
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
-            <h2>{estado.label} <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span></h2>
+            <h2>
+              <span className={`crm-badge crm-badge--${estado.id}`}>{estado.label}</span>
+              <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span>
+            </h2>
             {visibles.filter((p) => p.status === estado.id).map((p) => (
               <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
                 <strong>{p.title}</strong>

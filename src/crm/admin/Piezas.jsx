@@ -18,7 +18,11 @@ export default function Piezas() {
     return [...set].sort()
   }, [piezas])
   const porCliente = clientId ? piezas.filter((p) => p.clientId === clientId) : piezas
-  const visibles = mes ? porCliente.filter((p) => (p.scheduledDates || []).some((f) => mesDeFecha(f) === mes)) : porCliente
+  // Una pieza sin fecha todavía no tiene mes al que pertenecer: no la escondemos
+  // detrás del filtro, porque no es "de otro mes", es que todavía no se programó.
+  const visibles = mes
+    ? porCliente.filter((p) => !p.scheduledDates?.length || p.scheduledDates.some((f) => mesDeFecha(f) === mes))
+    : porCliente
 
   return (
     <div className="crm-page">
@@ -33,7 +37,10 @@ export default function Piezas() {
       <div className="crm-board">
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
-            <h2>{estado.label} <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span></h2>
+            <h2>
+              <span className={`crm-badge crm-badge--${estado.id}`}>{estado.label}</span>
+              <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span>
+            </h2>
             {visibles.filter((p) => p.status === estado.id).map((p) => (
               <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
                 <strong>{p.title}</strong>
