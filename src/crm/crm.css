@@ -69,7 +69,7 @@
 
 .crm-page__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .crm-page--angosta { max-width: 640px; }
-.crm-muted { color: #8a7a82; font-size: 13px; }
+.crm-muted { color: #6b5a63; font-size: 13px; }
 .crm-aviso { background: #fff3f6; border: 1px solid var(--crm-rosa); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 .crm-aviso--alerta { background: #fff4e5; border-color: #e8a94a; color: #7a4a00; }
 .crm-card__alerta { font-size: 11px; color: #7a4a00; }
@@ -98,6 +98,11 @@
   border-radius: 10px; padding: 12px; margin-bottom: 10px;
 }
 .crm-card__fecha { font-size: 12px; color: var(--crm-rojo); }
+.crm-card__thumb {
+  margin: -12px -12px 8px; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--crm-borde);
+}
+.crm-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* --- badges --- */
 .crm-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eee; }
@@ -134,6 +139,7 @@
   background: #fff4e5; text-align: center; padding: 8px;
 }
 .crm-thumb--carpeta .crm-thumb__nombre { color: #7a4a00; }
+.crm-thumb--archivo .crm-thumb__nombre { color: var(--crm-bordo); }
 .crm-thumb__icono { font-size: 24px; }
 .crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
@@ -176,6 +182,13 @@
 }
 
 /* --- feed preview --- */
+.crm-feed-wrap { max-width: 480px; }
+.crm-feed__header { display: flex; align-items: center; gap: 8px; padding: 0 2px 10px; }
+.crm-feed__avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--crm-bordo); color: #fff;
+  font-weight: 700; font-size: 14px;
+}
 .crm-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 480px; }
 .crm-feed__celda { position: relative; border: none; padding: 0; aspect-ratio: 1; background: #ddd; overflow: hidden; }
 .crm-feed__celda .crm-thumb { width: 100%; height: 100%; border-radius: 0; }
