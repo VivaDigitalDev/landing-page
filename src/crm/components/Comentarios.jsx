@@ -7,6 +7,7 @@ export default function Comentarios({ pieceId }) {
   const [comentarios, setComentarios] = useState([])
   const [texto, setTexto] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => escucharComentarios(pieceId, setComentarios), [pieceId])
 
@@ -14,6 +15,7 @@ export default function Comentarios({ pieceId }) {
     e.preventDefault()
     if (!texto.trim()) return
     setEnviando(true)
+    setError('')
     try {
       await crearComentario({
         pieceId,
@@ -23,6 +25,8 @@ export default function Comentarios({ pieceId }) {
         text: texto.trim(),
       })
       setTexto('')
+    } catch {
+      setError('No se pudo enviar el comentario. Probá de nuevo.')
     } finally {
       setEnviando(false)
     }
@@ -47,6 +51,7 @@ export default function Comentarios({ pieceId }) {
           onChange={(e) => setTexto(e.target.value)}
           rows={2}
         />
+        {error && <p className="crm-login__error">{error}</p>}
         <button type="submit" disabled={enviando || !texto.trim()}>Enviar</button>
       </form>
     </div>

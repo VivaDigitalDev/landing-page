@@ -11,6 +11,8 @@ export default function PiezaDetalle() {
   const [pieza, setPieza] = useState(null)
   const [cliente, setCliente] = useState(null)
   const [cambiandoEstado, setCambiandoEstado] = useState(false)
+  const [borrando, setBorrando] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     obtenerPieza(id).then((p) => {
@@ -22,16 +24,27 @@ export default function PiezaDetalle() {
   if (!pieza) return <p className="crm-page">Cargando…</p>
 
   async function eliminar() {
+    if (borrando) return
     if (!confirm('¿Borrar esta pieza? No se puede deshacer.')) return
-    await borrarPieza(id)
-    navigate('/')
+    setBorrando(true)
+    setError('')
+    try {
+      await borrarPieza(id)
+      navigate('/')
+    } catch {
+      setError('No se pudo borrar la pieza. Probá de nuevo.')
+      setBorrando(false)
+    }
   }
 
   async function cambiarEstado(status) {
     setCambiandoEstado(true)
+    setError('')
     try {
       await actualizarPieza(id, { status })
       setPieza((p) => ({ ...p, status }))
+    } catch {
+      setError('No se pudo cambiar el estado. Probá de nuevo.')
     } finally {
       setCambiandoEstado(false)
     }
@@ -61,9 +74,12 @@ export default function PiezaDetalle() {
         <p className="crm-aviso crm-aviso--alerta">⚠️ Sin archivo — no va a aparecer en el Feed.</p>
       )}
       {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
+      {error && <p className="crm-login__error">{error}</p>}
       <div className="crm-acciones">
         <Link className="crm-btn" to={`/piezas/${id}/editar`}>Editar</Link>
-        <button className="crm-btn crm-btn--peligro" onClick={eliminar}>Borrar</button>
+        <button className="crm-btn crm-btn--peligro" onClick={eliminar} disabled={borrando}>
+          {borrando ? 'Borrando…' : 'Borrar'}
+        </button>
       </div>
       <Comentarios pieceId={id} />
     </div>
