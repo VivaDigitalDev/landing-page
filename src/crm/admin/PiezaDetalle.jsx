@@ -38,6 +38,10 @@ export default function PiezaDetalle() {
   }
 
   async function cambiarEstado(status) {
+    if (status === 'en_revision' && !pieza.archivos?.length) {
+      setError('No se puede mandar a revisión sin un archivo adjunto. Agregá uno primero.')
+      return
+    }
     setCambiandoEstado(true)
     setError('')
     try {
