@@ -282,4 +282,18 @@
      días); una agenda vertical reemplaza la grilla en vez de forzarla angosta. */
   .crm-cal__body { display: none; }
   .crm-cal__agenda { display: block; }
+
+  /* Targets táctiles ≥44px: el padding de .crm-btn y de los inputs/selects
+     base alcanza para mouse pero se queda corto para el dedo. Se agranda solo
+     acá (mobile), no en desktop, donde el tamaño actual ya funciona bien. */
+  .crm-btn { min-height: 44px; }
+  #crm-root :is(input, textarea, select):not([type="checkbox"]) { min-height: 44px; }
+  .crm__nav a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  }
+  .crm__logout {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  }
+  .crm-cal__header button { width: 44px; height: 44px; }
+  .crm-form__drive-row button { min-width: 44px; min-height: 44px; }
 }
