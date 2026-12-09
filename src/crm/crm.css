@@ -26,6 +26,31 @@
 }
 #crm-root input[type="checkbox"] { width: auto; padding: 0; }
 
+/* Los bordes del navegador también llevan la marca: foco visible, selección de
+   texto y la barra de scroll de las tiras horizontales (nav, tablero, calendario). */
+#crm-root :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--crm-bordo); outline-offset: 2px;
+}
+#crm-root ::selection { background: var(--crm-rosa); color: var(--crm-texto); }
+#crm-root :is(button, select, input, textarea):disabled { opacity: 0.6; cursor: not-allowed; }
+#crm-root :is(.crm__nav, .crm-board, .crm-cal__body) {
+  scrollbar-width: thin; scrollbar-color: var(--crm-borde) transparent;
+}
+#crm-root :is(.crm__nav, .crm-board, .crm-cal__body)::-webkit-scrollbar { height: 6px; }
+#crm-root :is(.crm__nav, .crm-board, .crm-cal__body)::-webkit-scrollbar-track { background: transparent; }
+#crm-root :is(.crm__nav, .crm-board, .crm-cal__body)::-webkit-scrollbar-thumb {
+  background: var(--crm-borde); border-radius: 999px;
+}
+/* (hover: hover) para no dejar un "hover" pegado tras un tap en celular. */
+@media (hover: hover) {
+  #crm-root .crm-btn:hover { filter: brightness(1.08); }
+  #crm-root .crm-btn--ghost:hover { background: var(--crm-crema); }
+  #crm-root .crm__nav a:hover { color: var(--crm-bordo); }
+  #crm-root .crm-cal__header button:hover { background: var(--crm-crema); }
+  #crm-root :is(.crm-card, .crm-lista__item):hover { border-color: var(--crm-bordo); }
+  #crm-root .crm-cal__item:hover { filter: brightness(0.95); }
+}
+
 .crm-loading { display: grid; place-items: center; height: 100vh; font-size: 18px; color: var(--crm-bordo); }
 
 /* --- login --- */
@@ -148,8 +173,8 @@
 .crm-comentarios__lista { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .crm-comentario { background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 10px 12px; }
 .crm-comentario p { margin: 2px 0 0; }
-.crm-comentario--admin { border-left: 3px solid var(--crm-bordo); }
-.crm-comentario--client { border-left: 3px solid var(--crm-rosa); }
+.crm-comentario--admin { background: #f2ebee; }
+.crm-comentario--client { background: #fff3f6; }
 .crm-comentarios__form { display: flex; gap: 8px; }
 .crm-comentarios__form textarea { flex: 1; resize: vertical; }
 
@@ -170,11 +195,11 @@
 .crm-cal__body { overflow-x: auto; }
 .crm-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; min-width: 100%; }
 .crm-cal__grid--dias { margin-bottom: 4px; }
-.crm-cal__dia-nombre { text-align: center; font-size: 12px; color: #8a7a82; }
+.crm-cal__dia-nombre { text-align: center; font-size: 12px; color: #6b5a63; }
 .crm-cal__celda { min-height: 80px; min-width: 0; background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
 .crm-cal__celda--vacia { background: transparent; border: none; }
 .crm-cal__celda--sobre { background: var(--crm-rosa); border-color: var(--crm-bordo); }
-.crm-cal__num { font-size: 12px; color: #8a7a82; }
+.crm-cal__num { font-size: 12px; color: #6b5a63; }
 .crm-cal__item {
   display: block; width: 100%; border: none; border-radius: 5px;
   padding: 3px 5px; font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden;
