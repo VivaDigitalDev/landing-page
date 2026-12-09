@@ -12,6 +12,7 @@ export default function PiezaDetalle() {
   const [cliente, setCliente] = useState(null)
   const [cambiandoEstado, setCambiandoEstado] = useState(false)
   const [borrando, setBorrando] = useState(false)
+  const [confirmandoBorrar, setConfirmandoBorrar] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -25,7 +26,6 @@ export default function PiezaDetalle() {
 
   async function eliminar() {
     if (borrando) return
-    if (!confirm('¿Borrar esta pieza? No se puede deshacer.')) return
     setBorrando(true)
     setError('')
     try {
@@ -34,6 +34,7 @@ export default function PiezaDetalle() {
     } catch {
       setError('No se pudo borrar la pieza. Probá de nuevo.')
       setBorrando(false)
+      setConfirmandoBorrar(false)
     }
   }
 
@@ -81,9 +82,19 @@ export default function PiezaDetalle() {
       {error && <p className="crm-login__error">{error}</p>}
       <div className="crm-acciones">
         <Link className="crm-btn" to={`/piezas/${id}/editar`}>Editar</Link>
-        <button className="crm-btn crm-btn--peligro" onClick={eliminar} disabled={borrando}>
-          {borrando ? 'Borrando…' : 'Borrar'}
-        </button>
+        {!confirmandoBorrar ? (
+          <button className="crm-btn crm-btn--peligro" onClick={() => setConfirmandoBorrar(true)}>Borrar</button>
+        ) : (
+          <>
+            <span className="crm-confirm__texto">¿Seguro? No se puede deshacer.</span>
+            <button className="crm-btn crm-btn--peligro" onClick={eliminar} disabled={borrando}>
+              {borrando ? 'Borrando…' : 'Sí, borrar'}
+            </button>
+            <button className="crm-btn crm-btn--ghost" onClick={() => setConfirmandoBorrar(false)} disabled={borrando}>
+              Cancelar
+            </button>
+          </>
+        )}
       </div>
       <Comentarios pieceId={id} />
     </div>
