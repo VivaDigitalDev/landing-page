@@ -176,10 +176,27 @@
 .crm-cal__celda--sobre { background: var(--crm-rosa); border-color: var(--crm-bordo); }
 .crm-cal__num { font-size: 12px; color: #8a7a82; }
 .crm-cal__item {
-  display: block; width: 100%; background: var(--crm-rosa); color: #4b1430; border: none; border-radius: 5px;
+  display: block; width: 100%; border: none; border-radius: 5px;
   padding: 3px 5px; font-size: 11px; text-align: left; white-space: nowrap; overflow: hidden;
   text-overflow: ellipsis; cursor: grab; max-width: 100%;
 }
+/* Mismos colores que las columnas del tablero y los badges del cliente: un vistazo
+   al calendario ya dice en qué estado está cada pieza, sin entrar a abrirla. */
+.crm-cal__item--en_diseno { background: #e8e1ff; color: #4b3b9e; }
+.crm-cal__item--en_revision { background: #ffe9c7; color: #8a5a00; }
+.crm-cal__item--cambios_solicitados { background: #ffdad6; color: #8f1d12; }
+.crm-cal__item--aprobado { background: #d9f2e2; color: #166a3e; }
+.crm-cal__item--programado { background: #d6e8ff; color: #0a4a8f; }
+.crm-cal__item--publicado { background: var(--crm-bordo); color: #fff; }
+
+/* Vista agenda (<760px): listado vertical, oculta por defecto y mostrada en vez
+   de la grilla de 7 columnas en mobile (ver media query más abajo). */
+.crm-cal__agenda { display: none; }
+.crm-cal__agenda-dia { margin-bottom: 18px; }
+.crm-cal__agenda-fecha-titulo { font-size: 14px; font-weight: 700; margin: 0 0 8px; text-transform: capitalize; }
+.crm-cal__agenda-item { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.crm-cal__agenda-item .crm-cal__item { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 10px 12px; cursor: pointer; }
+.crm-cal__agenda-fecha-input { width: 128px !important; flex: 0 0 auto; min-height: 44px; }
 
 /* --- feed preview --- */
 .crm-feed-wrap { max-width: 480px; }
@@ -204,12 +221,15 @@
 
   /* La barra de arriba: marca arriba, abajo los links de navegación en una
      fila que scrollea horizontal (en vez de amontonarse en varias líneas),
-     y por último el selector de cliente + Salir. */
+     y por último el selector de cliente + Salir. El degradé del borde avisa
+     que hay más para el lado, en vez de cortar "Clientes" a la mitad sin avisar. */
   .crm__topbar { padding: 12px 16px; }
   .crm__brand { flex: 1 1 100%; }
   .crm__nav {
     flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    padding-bottom: 2px;
+    gap: 12px; padding-bottom: 2px;
+    mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
   }
   .crm__selector-cliente { flex: 1 1 auto; max-width: none; }
 
@@ -223,4 +243,9 @@
   .crm-form__drive-row { flex-wrap: wrap; }
   .crm-form__drive-row input { flex: 1 1 100% !important; }
   .crm-form__drive-row button { margin-left: auto; }
+
+  /* Calendario: la grilla de 7 columnas no entra en un celular (se ve ~4 de 7
+     días); una agenda vertical reemplaza la grilla en vez de forzarla angosta. */
+  .crm-cal__body { display: none; }
+  .crm-cal__agenda { display: block; }
 }
