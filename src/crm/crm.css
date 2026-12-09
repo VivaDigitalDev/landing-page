@@ -89,8 +89,10 @@
 .crm-btn--peligro { background: var(--crm-rojo); }
 
 /* --- kanban --- */
-.crm-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-.crm-board__col h2 { font-size: 14px; margin: 0 0 10px; }
+/* Fila scrolleable: con 6 columnas, ninguna debe caer a una segunda fila fuera de vista. */
+.crm-board { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 6px; }
+.crm-board__col { flex: 1 1 220px; min-width: 220px; }
+.crm-board__col h2 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 10px; }
 .crm-card {
   display: flex; flex-direction: column; gap: 4px; background: var(--crm-fondo-card); border: 1px solid var(--crm-borde);
   border-radius: 10px; padding: 12px; margin-bottom: 10px;
@@ -183,7 +185,8 @@
 }
 
 @media (max-width: 760px) {
-  .crm-board { grid-template-columns: 1fr; }
+  .crm-board { flex-direction: column; overflow-x: visible; }
+  .crm-board__col { min-width: 0; }
   .crm__main { padding: 16px; }
 
   /* La barra de arriba: marca arriba, abajo los links de navegación en una
