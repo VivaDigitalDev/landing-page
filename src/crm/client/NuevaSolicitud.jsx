@@ -12,14 +12,19 @@ export default function NuevaSolicitud() {
   const [mesObjetivo, setMesObjetivo] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [enviado, setEnviado] = useState(false)
+  const [error, setError] = useState('')
 
   async function enviar(e) {
     e.preventDefault()
     setEnviando(true)
+    setEnviado(false)
+    setError('')
     try {
       await crearSolicitud({ clientId, texto: texto.trim(), mesObjetivo, createdBy: user.uid })
       setEnviado(true)
       setTexto('')
+    } catch {
+      setError('No se pudo enviar tu pedido. Probá de nuevo.')
     } finally {
       setEnviando(false)
     }
@@ -30,6 +35,7 @@ export default function NuevaSolicitud() {
       <h1>Pedir algo para el próximo mes</h1>
       <p className="crm-muted">Contanos qué producto, servicio o evento querés destacar.</p>
       {enviado && <p className="crm-aviso">¡Listo! Ya le llegó a Viva Digital.</p>}
+      {error && <p className="crm-login__error">{error}</p>}
       <form onSubmit={enviar} className="crm-form">
         <label>
           Mes

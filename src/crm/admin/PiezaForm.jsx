@@ -26,6 +26,7 @@ export default function PiezaForm() {
   })
   const [cargando, setCargando] = useState(editando)
   const [guardando, setGuardando] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!editando) return
@@ -59,6 +60,7 @@ export default function PiezaForm() {
   async function guardar(e) {
     e.preventDefault()
     setGuardando(true)
+    setError('')
     const archivos = form.archivos
       .map((a) => ({ nombre: a.nombre.trim(), url: a.url.trim() }))
       .filter((a) => a.url)
@@ -72,6 +74,8 @@ export default function PiezaForm() {
         if (form.requestId) await actualizarSolicitud(form.requestId, { status: 'en_proceso' })
         navigate(`/piezas/${ref.id}`)
       }
+    } catch {
+      setError('No se pudo guardar la pieza. Revisá tu conexión y probá de nuevo.')
     } finally {
       setGuardando(false)
     }
@@ -153,6 +157,7 @@ export default function PiezaForm() {
           ))}
           <button type="button" className="crm-btn crm-btn--ghost" onClick={addArchivo}>+ Agregar archivo</button>
         </div>
+        {error && <p className="crm-login__error">{error}</p>}
         <button type="submit" className="crm-btn" disabled={guardando}>
           {guardando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear pieza'}
         </button>
