@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useClienteContext } from './ClienteShell.jsx'
 import { escucharPiezasDeCliente, ESTADOS } from '../lib/data.js'
 import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
+import { miniaturaDeDrive } from '../lib/drive.js'
 
 export default function MisPiezas() {
   const { clientId } = useClienteContext()
@@ -40,6 +41,11 @@ export default function MisPiezas() {
             </h2>
             {visibles.filter((p) => p.status === estado.id).map((p) => (
               <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
+                {miniaturaDeDrive(p.archivos?.[0]?.url) && (
+                  <div className="crm-card__thumb">
+                    <img src={miniaturaDeDrive(p.archivos[0].url)} alt="" loading="lazy" />
+                  </div>
+                )}
                 <strong>{p.title}</strong>
                 {p.scheduledDates?.length > 0 && (
                   <span className="crm-card__fecha">
