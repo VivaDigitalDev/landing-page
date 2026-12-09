@@ -249,8 +249,11 @@
 }
 
 @media (max-width: 760px) {
+  /* flex-direction: column convierte flex-basis en una ALTURA mínima: sin este
+     reset, una columna vacía (solo el título, sin piezas) sigue reclamando
+     220px de alto muerto antes de la siguiente columna. */
   .crm-board { flex-direction: column; overflow-x: visible; }
-  .crm-board__col { min-width: 0; }
+  .crm-board__col { flex: 0 1 auto; min-width: 0; }
   .crm__main { padding: 16px; }
 
   /* La barra de arriba: marca arriba, abajo los links de navegación en una
