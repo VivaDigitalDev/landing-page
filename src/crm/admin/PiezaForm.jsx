@@ -59,11 +59,15 @@ export default function PiezaForm() {
 
   async function guardar(e) {
     e.preventDefault()
-    setGuardando(true)
-    setError('')
     const archivos = form.archivos
       .map((a) => ({ nombre: a.nombre.trim(), url: a.url.trim() }))
       .filter((a) => a.url)
+    if (form.status === 'en_revision' && !archivos.length) {
+      setError('No se puede mandar a revisión sin un archivo adjunto. Agregá uno primero.')
+      return
+    }
+    setGuardando(true)
+    setError('')
     const scheduledDates = [...new Set(form.scheduledDates.filter(Boolean))].sort()
     try {
       if (editando) {
