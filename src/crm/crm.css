@@ -98,6 +98,15 @@
 .crm-aviso { background: #fff3f6; border: 1px solid var(--crm-rosa); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 .crm-aviso--alerta { background: #fff4e5; border-color: #e8a94a; color: #7a4a00; }
 .crm-card__alerta { font-size: 11px; color: #7a4a00; }
+/* Confirmación en línea para los momentos de mayor riesgo (aprobar, pedir cambios,
+   borrar): reemplaza confirm()/prompt() nativos sin tapar la pieza que se está viendo. */
+.crm-confirm {
+  background: #fff4e5; border: 1px solid #e8a94a; border-radius: 10px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+}
+.crm-confirm p { margin: 0; color: #7a4a00; }
+.crm-confirm__campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6b5a63; }
+.crm-confirm__texto { font-size: 13px; color: #7a4a00; align-self: center; }
 .crm-copy { white-space: pre-wrap; background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 14px; }
 .crm-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
 .crm-estado-select { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b5a63; max-width: 260px; }
