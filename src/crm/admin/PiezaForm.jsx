@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { useAuth } from '../AuthContext.jsx'
-import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS, DESTINOS, destinoDePieza } from '../lib/data.js'
+import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS, ESTADOS_RIESGOSOS, labelEstado, DESTINOS, destinoDePieza } from '../lib/data.js'
 import { miniaturaDeDrive, esLinkDeCarpeta } from '../lib/drive.js'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 
@@ -28,6 +28,10 @@ export default function PiezaForm() {
   const [cargando, setCargando] = useState(editando)
   const [guardando, setGuardando] = useState(false)
   const [error, setError] = useState('')
+  // Punto de partida para decidir si el cambio de Estado es "riesgoso" (ver abajo):
+  // una pieza nueva arranca sin estado previo, una existente lo trae de Firestore.
+  const [estadoOriginal, setEstadoOriginal] = useState('en_diseno')
+  const [confirmandoGuardado, setConfirmandoGuardado] = useState(false)
 
   useEffect(() => {
     if (!editando) return
@@ -38,11 +42,16 @@ export default function PiezaForm() {
         scheduledDates: p.scheduledDates?.length ? p.scheduledDates : [''],
         destino: destinoDePieza(p),
       })
+      setEstadoOriginal(p.status)
       setCargando(false)
     })
   }, [id, editando])
 
   const set = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }))
+  const setEstado = (e) => {
+    setForm((f) => ({ ...f, status: e.target.value }))
+    setConfirmandoGuardado(false)
+  }
   const setArchivo = (i, campo, valor) =>
     setForm((f) => ({ ...f, archivos: f.archivos.map((a, j) => (j === i ? { ...a, [campo]: valor } : a)) }))
   const addArchivo = () => setForm((f) => ({ ...f, archivos: [...f.archivos, { nombre: '', url: '', miniatura: '' }] }))
@@ -71,6 +80,13 @@ export default function PiezaForm() {
       setError('No se puede mandar a revisión sin un archivo adjunto. Agregá uno primero.')
       return
     }
+    const esRiesgoso = form.status !== estadoOriginal &&
+      (ESTADOS_RIESGOSOS.includes(form.status) || estadoOriginal === 'publicado')
+    if (esRiesgoso && !confirmandoGuardado) {
+      setConfirmandoGuardado(true)
+      return
+    }
+    setConfirmandoGuardado(false)
     setGuardando(true)
     setError('')
     const scheduledDates = [...new Set(form.scheduledDates.filter(Boolean))].sort()
@@ -113,10 +129,26 @@ export default function PiezaForm() {
         </label>
         <label>
           Estado
-          <select value={form.status} onChange={set('status')}>
+          <select value={form.status} onChange={setEstado} disabled={confirmandoGuardado}>
             {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
           </select>
         </label>
+        {confirmandoGuardado && (
+          <div className="crm-confirm">
+            <p>
+              ¿Guardar con el estado "{labelEstado(form.status)}"?
+              {!form.archivos.some((a) => a.url.trim()) && ' Esta pieza no tiene ningún archivo adjunto.'}
+            </p>
+            <div className="crm-acciones">
+              <button type="submit" className="crm-btn" disabled={guardando}>
+                {guardando ? 'Guardando…' : 'Sí, guardar'}
+              </button>
+              <button type="button" className="crm-btn crm-btn--ghost" onClick={() => setConfirmandoGuardado(false)} disabled={guardando}>
+                Cancelar
+              </button>
+            </div>
+          </div>
+        )}
         <div className="crm-form__drive">
           <div className="crm-form__fecha-header">
             <span>Fechas de publicación {form.scheduledDates.filter(Boolean).length > 1 && '(se repite)'}</span>
@@ -177,9 +209,11 @@ export default function PiezaForm() {
           <button type="button" className="crm-btn crm-btn--ghost" onClick={addArchivo}>+ Agregar archivo</button>
         </div>
         {error && <p className="crm-login__error">{error}</p>}
-        <button type="submit" className="crm-btn" disabled={guardando}>
-          {guardando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear pieza'}
-        </button>
+        {!confirmandoGuardado && (
+          <button type="submit" className="crm-btn" disabled={guardando}>
+            {guardando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear pieza'}
+          </button>
+        )}
       </form>
     </div>
   )

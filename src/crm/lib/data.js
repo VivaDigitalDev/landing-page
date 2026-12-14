@@ -110,6 +110,11 @@ export async function responderComoCliente(pieceId, status) {
 
 export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id
 
+// Entrar a uno de estos estados, o salir de "publicado", es lo bastante importante
+// (le llega al cliente o se considera ya publicado) como para pedir confirmación;
+// moverse entre los estados de producción interna sigue siendo instantáneo.
+export const ESTADOS_RIESGOSOS = ['aprobado', 'programado', 'publicado']
+
 export const DESTINOS = [
   { id: 'feed', label: 'Feed' },
   { id: 'historia', label: 'Historia' },

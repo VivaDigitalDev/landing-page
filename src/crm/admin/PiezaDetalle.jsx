@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, labelEstado } from '../lib/data.js'
+import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, ESTADOS_RIESGOSOS, labelEstado } from '../lib/data.js'
 import { useNavigate } from 'react-router-dom'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
-
-// Entrar a uno de estos estados, o salir de "publicado", es lo bastante importante
-// (le llega al cliente o se considera ya publicado) como para pedir confirmación;
-// moverse entre los estados de producción interna sigue siendo instantáneo.
-const ESTADOS_RIESGOSOS = ['aprobado', 'programado', 'publicado']
 
 export default function PiezaDetalle() {
   const { id } = useParams()
