@@ -1,23 +1,19 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { miniaturaDeDrive } from '../lib/drive.js'
 import { formatearFecha } from '../lib/data.js'
+import ArchivoPreview from './ArchivoPreview.jsx'
 
-// Tarjeta del tablero (admin y cliente). Si la miniatura no carga (link
-// revocado, archivo borrado), cae a "sin miniatura" en vez de mostrar el
-// ícono roto nativo del navegador.
+// Tarjeta del tablero (admin y cliente). La miniatura (hermana del link, no
+// hija: un botón de ArchivoPreview anidado dentro de un <a> queda roto, mismo
+// problema que ya pasó con el checkbox) usa el mismo ArchivoPreview que el
+// detalle de la pieza: para un archivo de Drive muestra la imagen real: para
+// uno del NAS, el mismo visor embebido con un clic, sin entrar a la pieza.
 export default function TarjetaPieza({
   pieza: p, href, subtitulo, mostrarAlerta = false,
   seleccionable = false, seleccionada = false, onToggleSeleccion,
 }) {
-  const [rota, setRota] = useState(false)
-  const miniatura = !rota && (miniaturaDeDrive(p.archivos?.[0]?.url) || p.archivos?.[0]?.miniatura)
-
   return (
     <div className={`crm-card${seleccionada ? ' crm-card--seleccionada' : ''}${seleccionable ? ' crm-card--seleccionable' : ''}`}>
       {seleccionable && (
-        // Hermano del link, no hijo: un checkbox controlado anidado dentro de un <a>
-        // (con preventDefault para no navegar) queda desincronizado del DOM en React.
         <input
           type="checkbox"
           className="crm-card__check"
@@ -26,12 +22,12 @@ export default function TarjetaPieza({
           aria-label={`Seleccionar "${p.title}"`}
         />
       )}
+      {p.archivos?.[0] && (
+        <div className="crm-card__thumb">
+          <ArchivoPreview archivo={p.archivos[0]} alt={p.title} />
+        </div>
+      )}
       <Link to={href} className="crm-card__link">
-        {miniatura && (
-          <div className="crm-card__thumb">
-            <img src={miniatura} alt="" loading="lazy" onError={() => setRota(true)} />
-          </div>
-        )}
         <strong>{p.title}</strong>
         {subtitulo && <span className="crm-muted">{subtitulo}</span>}
         {p.scheduledDates?.length > 0 && (
