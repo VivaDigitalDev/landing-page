@@ -245,7 +245,7 @@
    de la grilla de 7 columnas en mobile (ver media query más abajo). */
 .crm-cal__agenda { display: none; }
 .crm-cal__agenda-dia { margin-bottom: 18px; }
-.crm-cal__agenda-fecha-titulo { font-size: 14px; font-weight: 700; margin: 0 0 8px; text-transform: capitalize; }
+.crm-cal__agenda-fecha-titulo { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
 .crm-cal__agenda-item { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .crm-cal__agenda-item .crm-cal__item { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 10px 12px; cursor: pointer; }
 .crm-cal__agenda-fecha-input { width: 128px !important; flex: 0 0 auto; min-height: 44px; }

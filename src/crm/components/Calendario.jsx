@@ -78,7 +78,8 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
 
   const fechaLegible = (iso) => {
     const [y, m, d] = iso.split('-').map(Number)
-    return new Date(y, m - 1, d).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
+    const texto = new Date(y, m - 1, d).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
+    return texto.charAt(0).toUpperCase() + texto.slice(1)
   }
 
   return (
