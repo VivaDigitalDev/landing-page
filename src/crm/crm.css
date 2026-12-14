@@ -249,8 +249,11 @@
 }
 
 @media (max-width: 760px) {
+  /* flex-direction: column convierte flex-basis en una ALTURA mínima: sin este
+     reset, una columna vacía (solo el título, sin piezas) sigue reclamando
+     220px de alto muerto antes de la siguiente columna. */
   .crm-board { flex-direction: column; overflow-x: visible; }
-  .crm-board__col { min-width: 0; }
+  .crm-board__col { flex: 0 1 auto; min-width: 0; }
   .crm__main { padding: 16px; }
 
   /* La barra de arriba: marca arriba, abajo los links de navegación en una
@@ -282,4 +285,18 @@
      días); una agenda vertical reemplaza la grilla en vez de forzarla angosta. */
   .crm-cal__body { display: none; }
   .crm-cal__agenda { display: block; }
+
+  /* Targets táctiles ≥44px: el padding de .crm-btn y de los inputs/selects
+     base alcanza para mouse pero se queda corto para el dedo. Se agranda solo
+     acá (mobile), no en desktop, donde el tamaño actual ya funciona bien. */
+  .crm-btn { min-height: 44px; }
+  #crm-root :is(input, textarea, select):not([type="checkbox"]) { min-height: 44px; }
+  .crm__nav a {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  }
+  .crm__logout {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  }
+  .crm-cal__header button { width: 44px; height: 44px; }
+  .crm-form__drive-row button { min-width: 44px; min-height: 44px; }
 }
