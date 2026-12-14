@@ -97,6 +97,12 @@
 
 .crm-page__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .crm-page--angosta { max-width: 640px; }
+/* Los bloques de estas páginas (Estado, miniaturas, avisos, botones) son una mezcla
+   de <p> con el margen por defecto del navegador y <div>/<label> sin margen propio,
+   así que quedaban pegados en un lado y separados de más en otro. Esto fuerza un
+   mínimo parejo entre cualquier par, sin achicar los que ya separan más a propósito
+   (el header, los comentarios). */
+.crm-page--angosta > * + * { margin-top: 16px; }
 /* Sin esto, cada <h1> de página usaba el tamaño y el margen por defecto del
    navegador (32px, ~21px de margen): mucho más grande que el resto de la
    escala tipográfica del CRM y sin relación con los otros valores de espaciado. */
@@ -219,6 +225,7 @@
 /* --- listas --- */
 .crm-lista { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .crm-lista__item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 12px 14px; }
+.crm-lista__input { width: auto; flex: 1; }
 
 /* --- calendario --- */
 .crm-cal__header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }

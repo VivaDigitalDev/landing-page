@@ -16,6 +16,15 @@ export async function obtenerCliente(clientId) {
   return snap.exists() ? { id: snap.id, ...snap.data() } : null
 }
 
+// El nombre del cliente está duplicado en su propio documento de usuario
+// (users/{uid}.name y .clientName) para que el cliente vea su nombre en su
+// CRM sin tener que leer "clients", a la que no tiene acceso de lectura general.
+export async function renombrarCliente(clientId, nombre) {
+  await updateDoc(doc(db, 'clients', clientId), { name: nombre })
+  const usuarios = await getDocs(query(collection(db, 'users'), where('clientId', '==', clientId)))
+  await Promise.all(usuarios.docs.map((u) => updateDoc(u.ref, { name: nombre, clientName: nombre })))
+}
+
 // --- piezas ---
 const PIEZAS_POR_CLIENTE = (clientId) =>
   query(collection(db, 'pieces'), where('clientId', '==', clientId), orderBy('createdAt', 'desc'))
