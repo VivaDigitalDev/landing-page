@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { useAuth } from '../AuthContext.jsx'
 import { crearPieza, actualizarPieza, obtenerPieza, actualizarSolicitud, ESTADOS, DESTINOS, destinoDePieza } from '../lib/data.js'
+import { miniaturaDeDrive, esLinkDeCarpeta } from '../lib/drive.js'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 
 export default function PiezaForm() {
@@ -17,7 +18,7 @@ export default function PiezaForm() {
     clientId: params.get('clientId') || clientId || '',
     title: params.get('title') || '',
     copy: '',
-    archivos: [{ nombre: '', url: '' }],
+    archivos: [{ nombre: '', url: '', miniatura: '' }],
     status: 'en_diseno',
     scheduledDates: [''],
     destino: ['feed'],
@@ -33,7 +34,7 @@ export default function PiezaForm() {
     obtenerPieza(id).then((p) => {
       setForm({
         ...p,
-        archivos: p.archivos?.length ? p.archivos : [{ nombre: '', url: '' }],
+        archivos: p.archivos?.length ? p.archivos.map((a) => ({ miniatura: '', ...a })) : [{ nombre: '', url: '', miniatura: '' }],
         scheduledDates: p.scheduledDates?.length ? p.scheduledDates : [''],
         destino: destinoDePieza(p),
       })
@@ -44,7 +45,7 @@ export default function PiezaForm() {
   const set = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }))
   const setArchivo = (i, campo, valor) =>
     setForm((f) => ({ ...f, archivos: f.archivos.map((a, j) => (j === i ? { ...a, [campo]: valor } : a)) }))
-  const addArchivo = () => setForm((f) => ({ ...f, archivos: [...f.archivos, { nombre: '', url: '' }] }))
+  const addArchivo = () => setForm((f) => ({ ...f, archivos: [...f.archivos, { nombre: '', url: '', miniatura: '' }] }))
   const quitarArchivo = (i) => setForm((f) => ({ ...f, archivos: f.archivos.filter((_, j) => j !== i) }))
 
   const toggleDestino = (id) => setForm((f) => {
@@ -60,7 +61,11 @@ export default function PiezaForm() {
   async function guardar(e) {
     e.preventDefault()
     const archivos = form.archivos
-      .map((a) => ({ nombre: a.nombre.trim(), url: a.url.trim() }))
+      .map((a) => ({
+        nombre: a.nombre.trim(),
+        url: a.url.trim(),
+        ...(a.miniatura?.trim() ? { miniatura: a.miniatura.trim() } : {}),
+      }))
       .filter((a) => a.url)
     if (form.status === 'en_revision' && !archivos.length) {
       setError('No se puede mandar a revisión sin un archivo adjunto. Agregá uno primero.')
@@ -143,21 +148,31 @@ export default function PiezaForm() {
             <small className="crm-muted">Pegá el link de ese archivo puntual, no el de la carpeta que lo contiene.</small>
           </span>
           {form.archivos.map((archivo, i) => (
-            <div key={i} className="crm-form__drive-row">
-              <input
-                value={archivo.nombre}
-                onChange={(e) => setArchivo(i, 'nombre', e.target.value)}
-                placeholder="Nombre (opcional)"
-                className="crm-form__archivo-nombre"
-              />
-              <input
-                value={archivo.url}
-                onChange={(e) => setArchivo(i, 'url', e.target.value)}
-                placeholder="https://drive.google.com/file/d/... o cualquier link"
-              />
-              {archivo.url && <ArchivoPreview archivo={archivo} />}
-              <button type="button" onClick={() => quitarArchivo(i)} aria-label="Quitar">✕</button>
-            </div>
+            <Fragment key={i}>
+              <div className="crm-form__drive-row">
+                <input
+                  value={archivo.nombre}
+                  onChange={(e) => setArchivo(i, 'nombre', e.target.value)}
+                  placeholder="Nombre (opcional)"
+                  className="crm-form__archivo-nombre"
+                />
+                <input
+                  value={archivo.url}
+                  onChange={(e) => setArchivo(i, 'url', e.target.value)}
+                  placeholder="https://drive.google.com/file/d/... o cualquier link"
+                />
+                {archivo.url && <ArchivoPreview archivo={archivo} />}
+                <button type="button" onClick={() => quitarArchivo(i)} aria-label="Quitar">✕</button>
+              </div>
+              {archivo.url && !esLinkDeCarpeta(archivo.url) && !miniaturaDeDrive(archivo.url) && (
+                <input
+                  className="crm-form__miniatura"
+                  value={archivo.miniatura || ''}
+                  onChange={(e) => setArchivo(i, 'miniatura', e.target.value)}
+                  placeholder="URL de una miniatura para que se vea en el Feed (opcional, no es de Drive)"
+                />
+              )}
+            </Fragment>
           ))}
           <button type="button" className="crm-btn crm-btn--ghost" onClick={addArchivo}>+ Agregar archivo</button>
         </div>
