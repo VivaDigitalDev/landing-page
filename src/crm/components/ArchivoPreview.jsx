@@ -64,9 +64,20 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
 
   const esVideo = VIDEO_EXT.includes(extensionDe(nombre))
   return (
-    <a className="crm-thumb crm-thumb--archivo" href={url} target="_blank" rel="noreferrer" title={nombre || url}>
-      <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
-      <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
-    </a>
+    <>
+      <button
+        type="button" className="crm-thumb crm-thumb--archivo"
+        onClick={() => setPrevisualizando(true)} title={nombre || url}
+      >
+        <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
+        <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
+      </button>
+      {previsualizando && (
+        // No es un link de Drive: no hay forma de sacarle una miniatura liviana
+        // (el NAS no tiene un endpoint público para eso), así que se embebe la
+        // página para compartir tal cual (es su propio visor de archivo/carpeta).
+        <Lightbox embedUrl={url} alt={nombre} href={url} onClose={() => setPrevisualizando(false)} />
+      )}
+    </>
   )
 }
