@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useClienteContext } from './ClienteShell.jsx'
 import { escucharPiezasDeCliente, ESTADOS } from '../lib/data.js'
 import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
-import { miniaturaDeDrive } from '../lib/drive.js'
+import { useDesbordaHorizontal } from '../lib/useDesbordaHorizontal.js'
+import TarjetaPieza from '../components/TarjetaPieza.jsx'
 
 export default function MisPiezas() {
   const { clientId } = useClienteContext()
   const [piezas, setPiezas] = useState([])
   const [mes, setMes] = useState(mesActual())
+  const boardRef = useRef(null)
+  const desbordaDerecha = useDesbordaHorizontal(boardRef)
 
   useEffect(() => escucharPiezasDeCliente(clientId, setPiezas), [clientId])
 
@@ -32,7 +34,7 @@ export default function MisPiezas() {
           {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
         </select>
       </div>
-      <div className="crm-board">
+      <div className={`crm-board${desbordaDerecha ? ' crm-board--desborda' : ''}`} ref={boardRef}>
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
             <h2>
@@ -40,19 +42,7 @@ export default function MisPiezas() {
               <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span>
             </h2>
             {visibles.filter((p) => p.status === estado.id).map((p) => (
-              <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
-                {miniaturaDeDrive(p.archivos?.[0]?.url) && (
-                  <div className="crm-card__thumb">
-                    <img src={miniaturaDeDrive(p.archivos[0].url)} alt="" loading="lazy" />
-                  </div>
-                )}
-                <strong>{p.title}</strong>
-                {p.scheduledDates?.length > 0 && (
-                  <span className="crm-card__fecha">
-                    {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
-                  </span>
-                )}
-              </Link>
+              <TarjetaPieza key={p.id} pieza={p} href={`piezas/${p.id}`} />
             ))}
           </div>
         ))}

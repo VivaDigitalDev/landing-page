@@ -47,7 +47,7 @@
   #crm-root .crm-btn--ghost:hover { background: var(--crm-crema); }
   #crm-root .crm__nav a:hover { color: var(--crm-bordo); }
   #crm-root .crm-cal__header button:hover { background: var(--crm-crema); }
-  #crm-root :is(.crm-card, .crm-lista__item):hover { border-color: var(--crm-bordo); }
+  #crm-root :is(.crm-card, .crm-lista__item, .crm-thumb):hover { border-color: var(--crm-bordo); }
   #crm-root .crm-cal__item:hover { filter: brightness(0.95); }
 }
 
@@ -97,6 +97,11 @@
 
 .crm-page__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
 .crm-page--angosta { max-width: 640px; }
+/* Sin esto, cada <h1> de página usaba el tamaño y el margen por defecto del
+   navegador (32px, ~21px de margen): mucho más grande que el resto de la
+   escala tipográfica del CRM y sin relación con los otros valores de espaciado. */
+.crm-page > h1, .crm-page__header h1 { margin: 0; font-size: 26px; font-weight: 800; }
+.crm-page > h1 { margin-bottom: 18px; }
 .crm-muted { color: #6b5a63; font-size: 13px; }
 .crm-aviso { background: #fff3f6; border: 1px solid var(--crm-rosa); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 .crm-aviso--alerta { background: #fff4e5; border-color: #e8a94a; color: #7a4a00; }
@@ -168,7 +173,10 @@
 
 /* --- drive thumbs / galería --- */
 .crm-galeria { display: flex; gap: 10px; flex-wrap: wrap; }
-.crm-thumb { display: block; width: 110px; height: 110px; border-radius: 10px; overflow: hidden; border: 1px solid var(--crm-borde); flex-shrink: 0; }
+.crm-thumb {
+  display: block; width: 110px; height: 110px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--crm-borde); flex-shrink: 0; padding: 0; background: none; font: inherit;
+}
 .crm-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .crm-thumb--roto { display: grid; place-items: center; font-size: 11px; color: var(--crm-rojo); text-align: center; padding: 6px; }
 .crm-thumb--archivo {
@@ -184,8 +192,22 @@
 .crm-thumb__icono { font-size: 24px; }
 .crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
+/* --- lightbox (previsualizar una miniatura sin salir del CRM) --- */
+.crm-lightbox {
+  position: fixed; inset: 0; background: rgba(34, 16, 24, .88); z-index: 50;
+  display: grid; place-items: center; padding: 24px;
+}
+.crm-lightbox__panel { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(92vw, 900px); max-height: 90vh; }
+.crm-lightbox__panel img { max-width: 100%; max-height: 76vh; border-radius: 10px; object-fit: contain; background: #fff; }
+.crm-lightbox__barra { display: flex; align-items: center; gap: 16px; }
+.crm-lightbox__link { color: #fff; font-size: 13px; text-decoration: underline; }
+
 /* --- comentarios --- */
 .crm-comentarios { margin-top: 24px; border-top: 1px solid var(--crm-borde); padding-top: 16px; }
+/* Sin esto, el <h3> sumaba su propio margen por defecto (~19px) arriba de los
+   24px + 16px ya puestos a propósito en .crm-comentarios: quedaban ~59px antes
+   del título en vez de los 40px pensados. */
+.crm-comentarios h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
 .crm-comentarios__lista { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .crm-comentario { background: #fff; border: 1px solid var(--crm-borde); border-radius: 10px; padding: 10px 12px; }
 .crm-comentario p { margin: 2px 0 0; }

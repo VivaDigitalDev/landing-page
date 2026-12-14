@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta } from '../lib/drive.js'
+import Lightbox from './Lightbox.jsx'
 
 const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
 
@@ -13,6 +15,8 @@ function extensionDe(nombre) {
 // del archivo que lleva al link, sin descargar ni pesar la página.
 export default function ArchivoPreview({ archivo, alt = '' }) {
   const { url, nombre, miniatura: miniaturaManual } = archivo
+  const [rota, setRota] = useState(false)
+  const [previsualizando, setPrevisualizando] = useState(false)
 
   if (!url) return <div className="crm-thumb crm-thumb--roto">Link inválido</div>
 
@@ -32,11 +36,29 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   const miniaturaDrive = miniaturaDeDrive(url)
   const miniatura = miniaturaDrive || miniaturaManual
 
+  if (miniatura && rota) {
+    return (
+      <a className="crm-thumb crm-thumb--roto" href={url} target="_blank" rel="noreferrer" title="La miniatura no cargó">
+        <span>⚠️ No se pudo cargar</span>
+      </a>
+    )
+  }
+
   if (miniatura) {
     return (
-      <a className="crm-thumb" href={miniaturaDrive ? linkVerEnDrive(url) : url} target="_blank" rel="noreferrer">
-        <img src={miniatura} alt={alt} loading="lazy" />
-      </a>
+      <>
+        <button type="button" className="crm-thumb" onClick={() => setPrevisualizando(true)}>
+          <img src={miniatura} alt={alt} loading="lazy" onError={() => setRota(true)} />
+        </button>
+        {previsualizando && (
+          <Lightbox
+            src={miniatura}
+            alt={alt}
+            href={miniaturaDrive ? linkVerEnDrive(url) : url}
+            onClose={() => setPrevisualizando(false)}
+          />
+        )}
+      </>
     )
   }
 

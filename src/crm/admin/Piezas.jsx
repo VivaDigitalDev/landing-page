@@ -3,30 +3,20 @@ import { Link } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
 import { escucharTodasLasPiezas, ESTADOS } from '../lib/data.js'
 import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
-import { miniaturaDeDrive } from '../lib/drive.js'
+import { useDesbordaHorizontal } from '../lib/useDesbordaHorizontal.js'
+import TarjetaPieza from '../components/TarjetaPieza.jsx'
 
 export default function Piezas() {
   const { clientes, clientId } = useAdminContext()
   const [piezas, setPiezas] = useState([])
   const [mes, setMes] = useState(mesActual())
   const boardRef = useRef(null)
-  const [desbordaDerecha, setDesbordaDerecha] = useState(false)
-
-  useEffect(() => escucharTodasLasPiezas(setPiezas), [])
-
   // El tablero de 6 columnas no entra en la mayoría de los anchos de pantalla;
   // este degradé en el borde (igual que el del nav en mobile) avisa que hay más
   // columnas para el lado, y desaparece solo al llegar al final del scroll.
-  useEffect(() => {
-    const el = boardRef.current
-    if (!el) return
-    const checar = () => setDesbordaDerecha(el.scrollLeft + el.clientWidth < el.scrollWidth - 1)
-    checar()
-    el.addEventListener('scroll', checar, { passive: true })
-    const obs = new ResizeObserver(checar)
-    obs.observe(el)
-    return () => { el.removeEventListener('scroll', checar); obs.disconnect() }
-  })
+  const desbordaDerecha = useDesbordaHorizontal(boardRef)
+
+  useEffect(() => escucharTodasLasPiezas(setPiezas), [])
 
   const nombreCliente = (id) => clientes.find((c) => c.id === id)?.name || '—'
   const mesesDisponibles = useMemo(() => {
@@ -58,28 +48,12 @@ export default function Piezas() {
               <span className={`crm-badge crm-badge--${estado.id}`}>{estado.label}</span>
               <span className="crm-muted">({visibles.filter((p) => p.status === estado.id).length})</span>
             </h2>
-            {visibles.filter((p) => p.status === estado.id).map((p) => {
-              const miniatura = miniaturaDeDrive(p.archivos?.[0]?.url) || p.archivos?.[0]?.miniatura
-              return (
-                <Link key={p.id} to={`piezas/${p.id}`} className="crm-card">
-                  {miniatura && (
-                    <div className="crm-card__thumb">
-                      <img src={miniatura} alt="" loading="lazy" />
-                    </div>
-                  )}
-                  <strong>{p.title}</strong>
-                  <span className="crm-muted">{nombreCliente(p.clientId)}</span>
-                  {p.scheduledDates?.length > 0 && (
-                    <span className="crm-card__fecha">
-                      {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
-                    </span>
-                  )}
-                  {!p.archivos?.length && ['aprobado', 'programado', 'publicado'].includes(p.status) && (
-                    <span className="crm-card__alerta">⚠️ Sin archivo</span>
-                  )}
-                </Link>
-              )
-            })}
+            {visibles.filter((p) => p.status === estado.id).map((p) => (
+              <TarjetaPieza
+                key={p.id} pieza={p} href={`piezas/${p.id}`}
+                subtitulo={nombreCliente(p.clientId)} mostrarAlerta
+              />
+            ))}
           </div>
         ))}
       </div>
