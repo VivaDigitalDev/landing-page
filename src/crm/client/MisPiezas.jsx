@@ -10,7 +10,7 @@ export default function MisPiezas() {
   const [piezas, setPiezas] = useState([])
   const [mes, setMes] = useState(mesActual())
   const boardRef = useRef(null)
-  const desbordaDerecha = useDesbordaHorizontal(boardRef)
+  const desborda = useDesbordaHorizontal(boardRef)
 
   useEffect(() => escucharPiezasDeCliente(clientId, setPiezas), [clientId])
 
@@ -34,7 +34,10 @@ export default function MisPiezas() {
           {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
         </select>
       </div>
-      <div className={`crm-board${desbordaDerecha ? ' crm-board--desborda' : ''}`} ref={boardRef}>
+      <div
+        className={`crm-board${desborda.izquierda ? ' crm-board--desborda-izq' : ''}${desborda.derecha ? ' crm-board--desborda-der' : ''}`}
+        ref={boardRef}
+      >
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
             <h2>

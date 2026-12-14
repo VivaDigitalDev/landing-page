@@ -12,9 +12,9 @@ export default function Piezas() {
   const [mes, setMes] = useState(mesActual())
   const boardRef = useRef(null)
   // El tablero de 6 columnas no entra en la mayoría de los anchos de pantalla;
-  // este degradé en el borde (igual que el del nav en mobile) avisa que hay más
-  // columnas para el lado, y desaparece solo al llegar al final del scroll.
-  const desbordaDerecha = useDesbordaHorizontal(boardRef)
+  // este degradé en los bordes (igual que el del nav en mobile) avisa que hay más
+  // columnas para ese lado, y desaparece solo al llegar al final del scroll.
+  const desborda = useDesbordaHorizontal(boardRef)
 
   const [seleccionando, setSeleccionando] = useState(false)
   const [seleccionadas, setSeleccionadas] = useState([])
@@ -114,7 +114,10 @@ export default function Piezas() {
             `${piezas.filter((p) => seleccionadas.includes(p.id) && !p.archivos?.length).length} no tienen archivo adjunto.`}
         </p>
       )}
-      <div className={`crm-board${desbordaDerecha ? ' crm-board--desborda' : ''}`} ref={boardRef}>
+      <div
+        className={`crm-board${desborda.izquierda ? ' crm-board--desborda-izq' : ''}${desborda.derecha ? ' crm-board--desborda-der' : ''}`}
+        ref={boardRef}
+      >
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
             <h2>

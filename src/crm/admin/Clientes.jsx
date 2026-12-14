@@ -1,10 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useAdminContext } from './AdminShell.jsx'
 import { crearClienteYUsuario } from '../lib/adminAccounts.js'
-import { renombrarCliente } from '../lib/data.js'
+import { renombrarCliente, escucharTodasLasPiezas } from '../lib/data.js'
 
 export default function Clientes() {
   const { clientes } = useAdminContext()
+  const [piezas, setPiezas] = useState([])
+  useEffect(() => escucharTodasLasPiezas(setPiezas), [])
+
+  // Cuántas piezas tiene cada cliente y cuántas de esas están en revisión
+  // (lo que más urge mirar): para no tener que entrar a Piezas y filtrar
+  // por cliente solo para saber si alguien se quedó sin actividad.
+  const porCliente = useMemo(() => {
+    const map = {}
+    for (const p of piezas) {
+      const c = (map[p.clientId] ||= { total: 0, enRevision: 0 })
+      c.total += 1
+      if (p.status === 'en_revision') c.enRevision += 1
+    }
+    return map
+  }, [piezas])
   const [mostrarForm, setMostrarForm] = useState(false)
   const [form, setForm] = useState({ nombre: '', email: '', password: '' })
   const [creando, setCreando] = useState(false)
@@ -111,7 +126,16 @@ export default function Clientes() {
               </>
             ) : (
               <>
-                <strong>{c.name}</strong>
+                <div>
+                  <strong>{c.name}</strong>
+                  <p className="crm-muted crm-lista__meta">
+                    {porCliente[c.id]?.total
+                      ? `${porCliente[c.id].total} pieza${porCliente[c.id].total === 1 ? '' : 's'}${
+                          porCliente[c.id].enRevision ? ` · ${porCliente[c.id].enRevision} en revisión` : ''
+                        }`
+                      : 'Sin piezas todavía'}
+                  </p>
+                </div>
                 <button className="crm-btn crm-btn--ghost" onClick={() => empezarEdicion(c)}>Editar</button>
               </>
             )}
