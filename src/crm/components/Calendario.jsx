@@ -113,17 +113,30 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
               >
                 <span className="crm-cal__num">{dia}</span>
                 {items.map((p) => (
-                  <button
-                    key={p.id}
-                    className={`crm-cal__item crm-cal__item--${p.status}`}
-                    draggable={editable}
-                    onDragStart={editable ? () => setArrastrando({ pieceId: p.id, fechaOrigen: iso }) : undefined}
-                    onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
-                    onClick={() => onSelect?.(p)}
-                    title={p.title}
-                  >
-                    {p.clientName ? `${p.clientName}: ` : ''}{p.title}
-                  </button>
+                  <div key={p.id} className="crm-cal__item-row">
+                    <button
+                      className={`crm-cal__item crm-cal__item--${p.status}`}
+                      draggable={editable}
+                      onDragStart={editable ? () => setArrastrando({ pieceId: p.id, fechaOrigen: iso }) : undefined}
+                      onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
+                      onClick={() => onSelect?.(p)}
+                      title={p.title}
+                    >
+                      {p.clientName ? `${p.clientName}: ` : ''}{p.title}
+                    </button>
+                    {editable && (
+                      // Arrastrar una pieza no tiene equivalente de teclado; este input cubre
+                      // ese caso sin ensuciar la grilla: queda oculto (igual que un skip-link)
+                      // hasta que se le hace foco con Tab.
+                      <input
+                        type="date"
+                        className="crm-cal__item-fecha-input"
+                        value={iso}
+                        onChange={(e) => reprogramar(p.id, iso, e.target.value)}
+                        aria-label={`Reprogramar "${p.title}"`}
+                      />
+                    )}
+                  </div>
                 ))}
               </div>
             )
