@@ -52,7 +52,9 @@ export default function Comentarios({ pieceId }) {
           rows={2}
         />
         {error && <p className="crm-login__error">{error}</p>}
-        <button type="submit" disabled={enviando || !texto.trim()}>Enviar</button>
+        <button type="submit" className="crm-btn" disabled={enviando || !texto.trim()}>
+          {enviando ? 'Enviando…' : 'Enviar'}
+        </button>
       </form>
     </div>
   )
