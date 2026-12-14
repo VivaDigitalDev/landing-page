@@ -25,6 +25,17 @@
   border: 1px solid var(--crm-borde); border-radius: 8px; background: #fff; width: 100%;
 }
 #crm-root input[type="checkbox"] { width: auto; padding: 0; }
+/* La flecha nativa del navegador queda pegada al borde sin que ningún padding
+   la mueva (no vive dentro del padding box); se reemplaza por una propia con
+   el espacio que le falta. */
+#crm-root select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23221018' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
 
 /* Los bordes del navegador también llevan la marca: foco visible, selección de
    texto y la barra de scroll de las tiras horizontales (nav, tablero, calendario). */
