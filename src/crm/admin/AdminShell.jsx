@@ -12,10 +12,23 @@ import Clientes from './Clientes.jsx'
 
 function Layout({ clientes, clientId, setClientId }) {
   const { logout } = useAuth()
+  const [menuAbierto, setMenuAbierto] = useState(false)
   return (
     <div className="crm">
       <header className="crm__topbar">
         <div className="crm__brand">*VIVA <span>CRM</span></div>
+        {/* Solo aparece en mobile (ver crm.css): ahí el selector de cliente y "Salir"
+            se esconden detrás de este botón en vez de sumar su propia fila fija. */}
+        <button
+          type="button"
+          className="crm__topbar-toggle"
+          aria-expanded={menuAbierto}
+          aria-controls="crm-topbar-extra"
+          aria-label="Más opciones"
+          onClick={() => setMenuAbierto((v) => !v)}
+        >
+          ⋯
+        </button>
         <nav className="crm__nav">
           <NavLink to="/" end>Piezas</NavLink>
           <NavLink to="/solicitudes">Solicitudes</NavLink>
@@ -23,11 +36,13 @@ function Layout({ clientes, clientId, setClientId }) {
           <NavLink to="/feed">Feed</NavLink>
           <NavLink to="/clientes">Clientes</NavLink>
         </nav>
-        <select value={clientId} onChange={(e) => setClientId(e.target.value)} className="crm__selector-cliente">
-          <option value="">Todos los clientes</option>
-          {clientes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-        </select>
-        <button className="crm__logout" onClick={logout}>Salir</button>
+        <div id="crm-topbar-extra" className={`crm__topbar-extra${menuAbierto ? ' crm__topbar-extra--abierto' : ''}`}>
+          <select value={clientId} onChange={(e) => setClientId(e.target.value)} className="crm__selector-cliente">
+            <option value="">Todos los clientes</option>
+            {clientes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+          <button className="crm__logout" onClick={logout}>Salir</button>
+        </div>
       </header>
       <main className="crm__main">
         <Outlet context={{ clientes, clientId }} />

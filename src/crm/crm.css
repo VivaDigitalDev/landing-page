@@ -93,6 +93,10 @@
 #crm-root .crm__nav a.active { color: var(--crm-bordo); border-color: var(--crm-bordo); }
 .crm__selector-cliente { width: auto; max-width: 220px; }
 .crm__logout { background: none; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 7px 12px; font-size: 13px; }
+/* El botón sólo se ve en mobile (ver el media query de abajo); en desktop el selector
+   y "Salir" siguen en la misma fila que el nav, como siempre, sin ningún cambio. */
+.crm__topbar-toggle { display: none; }
+.crm__topbar-extra { display: contents; }
 .crm__main { padding: 24px; max-width: 1200px; margin: 0 auto; }
 
 .crm-page__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
@@ -230,6 +234,11 @@
 /* --- calendario --- */
 .crm-cal__header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .crm-cal__header button { background: #fff; border: 1px solid var(--crm-borde); border-radius: 6px; width: 28px; height: 28px; }
+/* El color es el único código de estado en la grilla y la agenda (ver más abajo);
+   esta leyenda es el equivalente visual del aria-label que ya lleva cada ítem. */
+.crm-cal__leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; font-size: 12px; color: #6b5a63; }
+.crm-cal__leyenda-item { display: inline-flex; align-items: center; gap: 6px; }
+.crm-cal__leyenda-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .crm-cal__aviso {
   display: flex; align-items: center; gap: 10px; background: #fff3f6; border: 1px solid var(--crm-rosa);
   border-radius: 8px; padding: 8px 14px; font-size: 13px; margin-bottom: 10px;
@@ -307,17 +316,31 @@
   .crm-board__col { flex: 0 1 auto; min-width: 0; }
   .crm__main { padding: 16px; }
 
-  /* La barra de arriba: marca arriba, abajo los links de navegación en una
-     fila que scrollea horizontal (en vez de amontonarse en varias líneas),
-     y por último el selector de cliente + Salir. El degradé del borde avisa
-     que hay más para el lado, en vez de cortar "Clientes" a la mitad sin avisar. */
+  /* La barra de arriba: marca arriba, abajo los links de navegación en una fila
+     que scrollea horizontal (en vez de amontonarse en varias líneas), con el
+     selector de cliente y "Salir" escondidos detrás de un botón "⋯" en vez de
+     sumar su propia fila fija — antes, entre las tres filas siempre visibles,
+     la topbar se comía casi un tercio de la pantalla antes de ver una sola pieza.
+     El degradé del borde del nav avisa que hay más para el lado, en vez de
+     cortar "Clientes" a la mitad sin avisar. */
   .crm__topbar { padding: 12px 16px; }
-  .crm__brand { flex: 1 1 100%; }
+  /* El botón "⋯" comparte fila con la marca (en vez de con el nav, que es de
+     sólo admin — el del cliente no tiene ningún toggle y así queda intacto). */
+  .crm__brand { flex: 1 1 auto; }
   .crm__nav {
     flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
     gap: 12px; padding-bottom: 2px;
     mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
     -webkit-mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+  }
+  .crm__topbar-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: none; width: 44px; height: 44px; font-size: 20px; line-height: 1;
+    background: #fff; border: 1px solid var(--crm-borde); border-radius: 8px; color: var(--crm-texto);
+  }
+  .crm__topbar-extra { display: none; }
+  .crm__topbar-extra--abierto {
+    display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 100%; margin-top: 8px;
   }
   .crm__selector-cliente { flex: 1 1 auto; max-width: none; }
 

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { actualizarPieza } from '../lib/data.js'
+import { actualizarPieza, ESTADOS, labelEstado } from '../lib/data.js'
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -89,6 +89,14 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
         <strong>{MESES[cursor.getMonth()]} {cursor.getFullYear()}</strong>
         <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}>→</button>
       </div>
+      <div className="crm-cal__leyenda" aria-hidden="true">
+        {ESTADOS.map((e) => (
+          <span key={e.id} className="crm-cal__leyenda-item">
+            <span className={`crm-cal__leyenda-dot crm-cal__item--${e.id}`} />
+            {e.label}
+          </span>
+        ))}
+      </div>
       {aviso && (
         <p className="crm-cal__aviso">
           {aviso.mensaje}{' '}
@@ -122,6 +130,7 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
                       onDragEnd={editable ? () => { setArrastrando(null); setSobreCelda(null) } : undefined}
                       onClick={() => onSelect?.(p)}
                       title={p.title}
+                      aria-label={`${labelEstado(p.status)}: ${p.clientName ? `${p.clientName}: ` : ''}${p.title}`}
                     >
                       {p.clientName ? `${p.clientName}: ` : ''}{p.title}
                     </button>
@@ -157,6 +166,7 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
                   className={`crm-cal__item crm-cal__item--${p.status}`}
                   onClick={() => onSelect?.(p)}
                   title={p.title}
+                  aria-label={`${labelEstado(p.status)}: ${p.clientName ? `${p.clientName}: ` : ''}${p.title}`}
                 >
                   {p.clientName ? `${p.clientName}: ` : ''}{p.title}
                 </button>
