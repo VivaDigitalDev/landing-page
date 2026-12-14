@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAdminContext } from './AdminShell.jsx'
 import { crearClienteYUsuario } from '../lib/adminAccounts.js'
+import { renombrarCliente } from '../lib/data.js'
 
 export default function Clientes() {
   const { clientes } = useAdminContext()
@@ -9,8 +10,32 @@ export default function Clientes() {
   const [creando, setCreando] = useState(false)
   const [error, setError] = useState('')
   const [creado, setCreado] = useState(null)
+  const [editandoId, setEditandoId] = useState(null)
+  const [nombreEditado, setNombreEditado] = useState('')
+  const [guardandoNombre, setGuardandoNombre] = useState(false)
 
   const set = (campo) => (e) => setForm((f) => ({ ...f, [campo]: e.target.value }))
+
+  function empezarEdicion(cliente) {
+    setEditandoId(cliente.id)
+    setNombreEditado(cliente.name)
+    setError('')
+  }
+
+  async function guardarNombre(id) {
+    const nombre = nombreEditado.trim()
+    if (!nombre) return
+    setGuardandoNombre(true)
+    setError('')
+    try {
+      await renombrarCliente(id, nombre)
+      setEditandoId(null)
+    } catch {
+      setError('No se pudo renombrar el cliente. Probá de nuevo.')
+    } finally {
+      setGuardandoNombre(false)
+    }
+  }
 
   async function crear(e) {
     e.preventDefault()
@@ -66,7 +91,30 @@ export default function Clientes() {
       <ul className="crm-lista">
         {clientes.map((c) => (
           <li key={c.id} className="crm-lista__item">
-            <strong>{c.name}</strong>
+            {editandoId === c.id ? (
+              <>
+                <input
+                  className="crm-lista__input"
+                  value={nombreEditado}
+                  onChange={(e) => setNombreEditado(e.target.value)}
+                  disabled={guardandoNombre}
+                  autoFocus
+                />
+                <div className="crm-acciones">
+                  <button className="crm-btn" onClick={() => guardarNombre(c.id)} disabled={guardandoNombre}>
+                    {guardandoNombre ? 'Guardando…' : 'Guardar'}
+                  </button>
+                  <button className="crm-btn crm-btn--ghost" onClick={() => setEditandoId(null)} disabled={guardandoNombre}>
+                    Cancelar
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <strong>{c.name}</strong>
+                <button className="crm-btn crm-btn--ghost" onClick={() => empezarEdicion(c)}>Editar</button>
+              </>
+            )}
           </li>
         ))}
       </ul>
