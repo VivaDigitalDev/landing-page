@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { miniaturaDeDrive } from '../lib/drive.js'
+import { formatearFecha } from '../lib/data.js'
 
 // Tarjeta del tablero (admin y cliente). Si la miniatura no carga (link
 // revocado, archivo borrado), cae a "sin miniatura" en vez de mostrar el
@@ -35,7 +36,7 @@ export default function TarjetaPieza({
         {subtitulo && <span className="crm-muted">{subtitulo}</span>}
         {p.scheduledDates?.length > 0 && (
           <span className="crm-card__fecha">
-            {p.scheduledDates[0]}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
+            {formatearFecha(p.scheduledDates[0])}{p.scheduledDates.length > 1 ? ` (+${p.scheduledDates.length - 1})` : ''}
           </span>
         )}
         {mostrarAlerta && !p.archivos?.length && ['aprobado', 'programado', 'publicado'].includes(p.status) && (

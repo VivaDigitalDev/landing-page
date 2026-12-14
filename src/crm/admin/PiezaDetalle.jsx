@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, ESTADOS_RIESGOSOS, labelEstado } from '../lib/data.js'
+import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, ESTADOS_RIESGOSOS, labelEstado, formatearFecha } from '../lib/data.js'
 import { useNavigate } from 'react-router-dom'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
@@ -111,7 +111,7 @@ export default function PiezaDetalle() {
       {!pieza.archivos?.length && ['aprobado', 'programado', 'publicado'].includes(pieza.status) && (
         <p className="crm-aviso crm-aviso--alerta">⚠️ Sin archivo — no va a aparecer en el Feed.</p>
       )}
-      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
+      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.map(formatearFecha).join(', ')}</p>}
       {error && <p className="crm-login__error">{error}</p>}
       <div className="crm-acciones">
         <Link className="crm-btn" to={`/piezas/${id}/editar`}>Editar</Link>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { actualizarPieza, ESTADOS, labelEstado } from '../lib/data.js'
+import { actualizarPieza, ESTADOS, labelEstado, formatearFecha } from '../lib/data.js'
 
 const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -51,7 +51,7 @@ export default function Calendario({ piezas, onSelect, editable = false }) {
     try {
       await moverFecha(pieceId, fechaOrigen, fechaDestino)
       setAviso({
-        mensaje: `Movido al ${fechaDestino.split('-').reverse().join('/')}.`,
+        mensaje: `Movido al ${formatearFecha(fechaDestino)}.`,
         deshacer: () => moverFecha(pieceId, fechaDestino, fechaOrigen).then(() => setAviso(null)),
       })
       setTimeout(() => setAviso((a) => (a?.mensaje.startsWith('Movido') ? null : a)), 6000)
