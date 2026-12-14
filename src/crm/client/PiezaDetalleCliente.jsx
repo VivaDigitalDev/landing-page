@@ -44,6 +44,7 @@ export default function PiezaDetalleCliente() {
         authorName: perfil?.name || user.email,
         authorRole: 'client',
         text: motivo.trim(),
+        ronda: pieza.ronda || 1,
       })
       await responderComoCliente(id, 'cambios_solicitados')
       setPieza((p) => ({ ...p, status: 'cambios_solicitados' }))
@@ -123,7 +124,7 @@ export default function PiezaDetalleCliente() {
       {pieza.status === 'cambios_solicitados' && (
         <p className="crm-aviso">Le pediste cambios a esta pieza. Contanos qué ajustar en los comentarios de abajo.</p>
       )}
-      <Comentarios pieceId={id} />
+      <Comentarios pieceId={id} ronda={pieza.ronda || 1} />
     </div>
   )
 }

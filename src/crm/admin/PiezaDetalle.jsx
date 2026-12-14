@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, ESTADOS_RIESGOSOS, labelEstado, formatearFecha } from '../lib/data.js'
+import { obtenerPieza, obtenerCliente, actualizarPieza, marcarPiezaAjustada, borrarPieza, ESTADOS, ESTADOS_RIESGOSOS, labelEstado, formatearFecha } from '../lib/data.js'
 import { useNavigate } from 'react-router-dom'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
@@ -47,8 +47,16 @@ export default function PiezaDetalle() {
     setCambiandoEstado(true)
     setError('')
     try {
-      await actualizarPieza(id, { status })
-      setPieza((p) => ({ ...p, status }))
+      // Al salir de "cambios solicitados" hacia "en revisión" se abre una ronda
+      // nueva: así el pedido de cambios original queda guardado aparte de los
+      // comentarios de esta vuelta, y el cliente puede contrastarlos.
+      if (pieza.status === 'cambios_solicitados' && status === 'en_revision') {
+        await marcarPiezaAjustada(id)
+        setPieza((p) => ({ ...p, status, ronda: (p.ronda || 1) + 1 }))
+      } else {
+        await actualizarPieza(id, { status })
+        setPieza((p) => ({ ...p, status }))
+      }
     } catch {
       setError('No se pudo cambiar el estado. Probá de nuevo.')
     } finally {
@@ -129,7 +137,7 @@ export default function PiezaDetalle() {
           </>
         )}
       </div>
-      <Comentarios pieceId={id} />
+      <Comentarios pieceId={id} ronda={pieza.ronda || 1} />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import {
   collection, doc, addDoc, updateDoc, deleteDoc, getDoc, getDocs,
-  query, where, orderBy, onSnapshot, serverTimestamp,
+  query, where, orderBy, onSnapshot, serverTimestamp, increment,
 } from 'firebase/firestore'
 import { db } from '../firebaseClient.js'
 
@@ -51,12 +51,21 @@ export async function crearPieza({
   return addDoc(collection(db, 'pieces'), {
     clientId, title, copy, archivos: archivos || [],
     status, scheduledDates: [...scheduledDates].sort(), origin, requestId, destino,
-    createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    ronda: 1, createdBy, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   })
 }
 
 export async function actualizarPieza(pieceId, cambios) {
   return updateDoc(doc(db, 'pieces', pieceId), { ...cambios, updatedAt: serverTimestamp() })
+}
+
+// Cuando el cliente pide cambios se guarda la ronda de revisión (ver comentarios):
+// al marcarla como ajustada se abre la ronda siguiente, para que sus comentarios
+// (el pedido original) queden aparte de los de la nueva ronda y se puedan contrastar.
+export async function marcarPiezaAjustada(pieceId) {
+  return updateDoc(doc(db, 'pieces', pieceId), {
+    status: 'en_revision', ronda: increment(1), updatedAt: serverTimestamp(),
+  })
 }
 
 export async function cambiarEstadoDeVarias(pieceIds, status) {
@@ -99,10 +108,14 @@ export function escucharComentarios(pieceId, cb) {
   )
 }
 
-export async function crearComentario({ pieceId, authorUid, authorName, authorRole, text }) {
+export async function crearComentario({ pieceId, authorUid, authorName, authorRole, text, ronda = 1 }) {
   return addDoc(collection(db, 'comments'), {
-    pieceId, authorUid, authorName, authorRole, text, createdAt: serverTimestamp(),
+    pieceId, authorUid, authorName, authorRole, text, ronda, createdAt: serverTimestamp(),
   })
+}
+
+export async function actualizarComentario(commentId, text) {
+  return updateDoc(doc(db, 'comments', commentId), { text, editedAt: serverTimestamp() })
 }
 
 export const ESTADOS = [
@@ -126,6 +139,16 @@ export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id
 // Las piezas guardan sus fechas como "YYYY-MM-DD" (lo que entrega <input type="date">);
 // se muestran como dd/mm/yyyy en toda la UI para no mezclar formatos entre pantallas.
 export const formatearFecha = (fechaIso) => fechaIso.split('-').reverse().join('/')
+
+// Los comentarios guardan un Timestamp de Firestore (createdAt/editedAt); recién
+// llegado por el listener en tiempo real puede todavía no estar resuelto (null).
+export function formatearFechaHora(timestamp) {
+  if (!timestamp?.toDate) return ''
+  const d = timestamp.toDate()
+  const fecha = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
+  const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+  return `${fecha} ${hora}`
+}
 
 // Entrar a uno de estos estados, o salir de "publicado", es lo bastante importante
 // (le llega al cliente o se considera ya publicado) como para pedir confirmación;

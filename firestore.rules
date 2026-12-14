@@ -44,11 +44,17 @@ service cloud.firestore {
       allow create, delete: if isAdmin();
     }
 
+    function esEdicionPropia() {
+      return signedIn() && resource.data.authorUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'editedAt']);
+    }
+
     match /comments/{commentId} {
       allow read: if puedeVerCliente(get(/databases/$(database)/documents/pieces/$(resource.data.pieceId)).data.clientId);
       allow create: if puedeVerCliente(get(/databases/$(database)/documents/pieces/$(request.resource.data.pieceId)).data.clientId)
                      && request.resource.data.authorUid == request.auth.uid;
-      allow update, delete: if isAdmin();
+      allow update: if isAdmin() || esEdicionPropia();
+      allow delete: if isAdmin();
     }
   }
 }

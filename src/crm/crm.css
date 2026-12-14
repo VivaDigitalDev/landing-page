@@ -272,6 +272,13 @@
 .crm-comentario p { margin: 2px 0 0; }
 .crm-comentario--admin { background: #f2ebee; }
 .crm-comentario--client { background: #fff3f6; }
+.crm-comentario__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.crm-comentario__fecha { font-size: 11px; color: #6b5a63; white-space: nowrap; }
+.crm-comentario__editar { background: none; border: none; padding: 0; margin-top: 4px; font-size: 11px; color: var(--crm-bordo); text-decoration: underline; cursor: pointer; }
+.crm-comentario__edicion { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.crm-comentario__edicion textarea { resize: vertical; }
+.crm-comentarios__ronda { margin: 14px 0 8px; font-size: 12px; font-weight: 700; color: #6b5a63; text-transform: uppercase; letter-spacing: .03em; }
+.crm-comentarios__ronda:first-child { margin-top: 0; }
 .crm-comentarios__form { display: flex; gap: 8px; }
 .crm-comentarios__form textarea { flex: 1; resize: vertical; }
 
