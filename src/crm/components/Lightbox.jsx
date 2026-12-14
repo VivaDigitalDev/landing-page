@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom'
 
 // Previsualización en pantalla completa de una miniatura, sin salir del CRM.
 // "Ver original" sigue abriendo el archivo real (Drive o el NAS) en otra pestaña.
-export default function Lightbox({ src, alt, href, onClose }) {
+// embedUrl: para el archivo que no tiene miniatura propia (típicamente el NAS),
+// se embebe su misma página para compartir en vez de una imagen.
+export default function Lightbox({ src, alt, href, embedUrl, onClose }) {
   const cerrarRef = useRef(null)
 
   useEffect(() => {
@@ -23,7 +25,9 @@ export default function Lightbox({ src, alt, href, onClose }) {
   return createPortal(
     <div className="crm-lightbox" onClick={onClose}>
       <div className="crm-lightbox__panel" onClick={(e) => e.stopPropagation()}>
-        <img src={src} alt={alt} />
+        {embedUrl
+          ? <iframe src={embedUrl} title={alt || 'Vista previa del archivo'} className="crm-lightbox__iframe" />
+          : <img src={src} alt={alt} />}
         <div className="crm-lightbox__barra">
           {href && (
             <a className="crm-lightbox__link" href={href} target="_blank" rel="noreferrer">Ver original</a>
