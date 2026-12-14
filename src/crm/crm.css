@@ -86,8 +86,11 @@
 .crm__brand { font-weight: 800; color: var(--crm-bordo); }
 .crm__brand span { font-weight: 400; color: #6b5a63; margin-left: 6px; }
 .crm__nav { display: flex; gap: 16px; flex: 1; flex-wrap: wrap; }
-.crm__nav a { color: #6b5a63; font-size: 14px; font-weight: 600; padding: 6px 2px; border-bottom: 2px solid transparent; }
-.crm__nav a.active { color: var(--crm-bordo); border-color: var(--crm-bordo); }
+/* #crm-root antepuesto a propósito: sin él, "#crm-root a:not(.crm-btn)" (más
+   específico por el ID) le gana a esta regla y el color activo/inactivo del
+   nav nunca se ve — solo quedaba el borde inferior como señal. */
+#crm-root .crm__nav a { color: #6b5a63; font-size: 14px; font-weight: 600; padding: 6px 2px; border-bottom: 2px solid transparent; }
+#crm-root .crm__nav a.active { color: var(--crm-bordo); border-color: var(--crm-bordo); }
 .crm__selector-cliente { width: auto; max-width: 220px; }
 .crm__logout { background: none; border: 1px solid var(--crm-borde); border-radius: 8px; padding: 7px 12px; font-size: 13px; }
 .crm__main { padding: 24px; max-width: 1200px; margin: 0 auto; }
