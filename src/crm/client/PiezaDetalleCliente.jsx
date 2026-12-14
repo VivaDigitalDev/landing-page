@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAuth } from '../AuthContext.jsx'
-import { obtenerPieza, responderComoCliente, crearComentario } from '../lib/data.js'
+import { obtenerPieza, responderComoCliente, crearComentario, formatearFecha } from '../lib/data.js'
 import EstadoBadge from '../components/EstadoBadge.jsx'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
@@ -73,7 +73,7 @@ export default function PiezaDetalleCliente() {
           {pieza.archivos.map((a, i) => <ArchivoPreview key={i} archivo={a} alt={pieza.title} />)}
         </div>
       )}
-      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.join(', ')}</p>}
+      {pieza.scheduledDates?.length > 0 && <p>📅 Se publica: {pieza.scheduledDates.map(formatearFecha).join(', ')}</p>}
       {pieza.status === 'en_revision' && (
         pieza.archivos?.length ? (
           <>

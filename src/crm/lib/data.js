@@ -123,6 +123,10 @@ export async function responderComoCliente(pieceId, status) {
 
 export const labelEstado = (id) => ESTADOS.find((e) => e.id === id)?.label || id
 
+// Las piezas guardan sus fechas como "YYYY-MM-DD" (lo que entrega <input type="date">);
+// se muestran como dd/mm/yyyy en toda la UI para no mezclar formatos entre pantallas.
+export const formatearFecha = (fechaIso) => fechaIso.split('-').reverse().join('/')
+
 // Entrar a uno de estos estados, o salir de "publicado", es lo bastante importante
 // (le llega al cliente o se considera ya publicado) como para pedir confirmación;
 // moverse entre los estados de producción interna sigue siendo instantáneo.
