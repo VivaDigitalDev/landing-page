@@ -59,6 +59,10 @@ export async function actualizarPieza(pieceId, cambios) {
   return updateDoc(doc(db, 'pieces', pieceId), { ...cambios, updatedAt: serverTimestamp() })
 }
 
+export async function cambiarEstadoDeVarias(pieceIds, status) {
+  await Promise.all(pieceIds.map((id) => actualizarPieza(id, { status })))
+}
+
 export async function borrarPieza(pieceId) {
   return deleteDoc(doc(db, 'pieces', pieceId))
 }

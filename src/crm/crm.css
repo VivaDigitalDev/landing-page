@@ -141,6 +141,18 @@
 .crm-btn--peligro { background: var(--crm-rojo); }
 
 /* --- kanban --- */
+/* Acciones en lote: elegir varias tarjetas (el checkbox de .crm-card__check)
+   y cambiarles el estado juntas, en vez de una por una. */
+.crm-lote {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff;
+  border: 1px solid var(--crm-borde); border-radius: 10px; padding: 10px 14px;
+  margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #6b5a63;
+}
+.crm-lote select { width: auto; }
+.crm-lote__aviso {
+  background: #fff4e5; border: 1px solid #e8a94a; color: #7a4a00;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
+}
 /* Fila scrolleable: con 6 columnas, ninguna debe caer a una segunda fila fuera de vista. */
 .crm-board { display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; padding-bottom: 6px; }
 .crm-board--desborda {
@@ -150,8 +162,20 @@
 .crm-board__col { flex: 1 1 220px; min-width: 220px; }
 .crm-board__col h2 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 10px; }
 .crm-card {
-  display: flex; flex-direction: column; gap: 4px; background: var(--crm-fondo-card); border: 1px solid var(--crm-borde);
-  border-radius: 10px; padding: 12px; margin-bottom: 10px;
+  position: relative; background: var(--crm-fondo-card); border: 1px solid var(--crm-borde);
+  border-radius: 10px; margin-bottom: 10px;
+}
+.crm-card--seleccionada { border-color: var(--crm-bordo); box-shadow: 0 0 0 1px var(--crm-bordo); }
+.crm-card__link { display: flex; flex-direction: column; gap: 4px; padding: 12px; }
+/* Lugar para el checkbox: sin esto, un título largo pasa por debajo. */
+.crm-card--seleccionable .crm-card__link { padding-right: 34px; }
+/* Encima de la miniatura (que tiene margen negativo) y del resto del contenido;
+   el fondo blanco la hace legible incluso sobre una foto oscura. */
+/* #crm-root antepuesto: sin él, "#crm-root input[type='checkbox']" (ID, más
+   específico) le gana a este ancho/alto y el checkbox queda en su tamaño nativo. */
+#crm-root .crm-card__check {
+  position: absolute; top: 8px; right: 8px; z-index: 1; width: 20px; height: 20px;
+  margin: 0; background: #fff; border-radius: 5px; box-shadow: 0 0 0 1px var(--crm-borde);
 }
 .crm-card__fecha { font-size: 12px; color: var(--crm-rojo); }
 .crm-card__thumb {

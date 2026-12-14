@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAdminContext } from './AdminShell.jsx'
-import { escucharTodasLasPiezas, ESTADOS } from '../lib/data.js'
+import { escucharTodasLasPiezas, cambiarEstadoDeVarias, ESTADOS, ESTADOS_RIESGOSOS, labelEstado } from '../lib/data.js'
 import { mesDeFecha, labelMes, mesActual } from '../lib/fechas.js'
 import { useDesbordaHorizontal } from '../lib/useDesbordaHorizontal.js'
 import TarjetaPieza from '../components/TarjetaPieza.jsx'
@@ -16,7 +16,43 @@ export default function Piezas() {
   // columnas para el lado, y desaparece solo al llegar al final del scroll.
   const desbordaDerecha = useDesbordaHorizontal(boardRef)
 
+  const [seleccionando, setSeleccionando] = useState(false)
+  const [seleccionadas, setSeleccionadas] = useState([])
+  const [estadoLote, setEstadoLote] = useState('')
+  const [confirmandoLote, setConfirmandoLote] = useState(false)
+  const [aplicando, setAplicando] = useState(false)
+
   useEffect(() => escucharTodasLasPiezas(setPiezas), [])
+
+  function toggleSeleccion(id) {
+    setSeleccionadas((act) => (act.includes(id) ? act.filter((x) => x !== id) : [...act, id]))
+    setConfirmandoLote(false)
+  }
+
+  function cancelarSeleccion() {
+    setSeleccionando(false)
+    setSeleccionadas([])
+    setEstadoLote('')
+    setConfirmandoLote(false)
+  }
+
+  async function aplicarEstadoLote() {
+    if (!estadoLote || !seleccionadas.length) return
+    const piezasElegidas = piezas.filter((p) => seleccionadas.includes(p.id))
+    const esRiesgoso = piezasElegidas.some((p) =>
+      p.status !== estadoLote && (ESTADOS_RIESGOSOS.includes(estadoLote) || p.status === 'publicado'))
+    if (esRiesgoso && !confirmandoLote) {
+      setConfirmandoLote(true)
+      return
+    }
+    setAplicando(true)
+    try {
+      await cambiarEstadoDeVarias(seleccionadas, estadoLote)
+      cancelarSeleccion()
+    } finally {
+      setAplicando(false)
+    }
+  }
 
   const nombreCliente = (id) => clientes.find((c) => c.id === id)?.name || '—'
   const mesesDisponibles = useMemo(() => {
@@ -39,8 +75,45 @@ export default function Piezas() {
           <option value="">Todos los meses</option>
           {mesesDisponibles.map((m) => <option key={m} value={m}>{labelMes(m)}</option>)}
         </select>
+        {seleccionando ? (
+          <button type="button" className="crm-btn crm-btn--ghost" onClick={cancelarSeleccion}>Cancelar selección</button>
+        ) : (
+          <button type="button" className="crm-btn crm-btn--ghost" onClick={() => setSeleccionando(true)}>Seleccionar varias</button>
+        )}
         <Link className="crm-btn" to="piezas/nueva">+ Nueva pieza</Link>
       </div>
+      {seleccionando && (
+        <div className="crm-lote">
+          <span>{seleccionadas.length} seleccionada{seleccionadas.length === 1 ? '' : 's'}</span>
+          <select
+            value={estadoLote}
+            onChange={(e) => { setEstadoLote(e.target.value); setConfirmandoLote(false) }}
+            disabled={confirmandoLote}
+          >
+            <option value="" disabled>Cambiar estado a…</option>
+            {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
+          </select>
+          <button
+            type="button" className="crm-btn"
+            disabled={!estadoLote || !seleccionadas.length || aplicando}
+            onClick={aplicarEstadoLote}
+          >
+            {aplicando ? 'Aplicando…' : confirmandoLote ? 'Sí, aplicar' : 'Aplicar'}
+          </button>
+          {confirmandoLote && (
+            <button type="button" className="crm-btn crm-btn--ghost" onClick={() => setConfirmandoLote(false)} disabled={aplicando}>
+              Cancelar
+            </button>
+          )}
+        </div>
+      )}
+      {confirmandoLote && (
+        <p className="crm-lote__aviso">
+          ¿Cambiar {seleccionadas.length} pieza{seleccionadas.length === 1 ? '' : 's'} a "{labelEstado(estadoLote)}"?
+          {' '}{piezas.filter((p) => seleccionadas.includes(p.id) && !p.archivos?.length).length > 0 &&
+            `${piezas.filter((p) => seleccionadas.includes(p.id) && !p.archivos?.length).length} no tienen archivo adjunto.`}
+        </p>
+      )}
       <div className={`crm-board${desbordaDerecha ? ' crm-board--desborda' : ''}`} ref={boardRef}>
         {ESTADOS.map((estado) => (
           <div key={estado.id} className="crm-board__col">
@@ -52,6 +125,9 @@ export default function Piezas() {
               <TarjetaPieza
                 key={p.id} pieza={p} href={`piezas/${p.id}`}
                 subtitulo={nombreCliente(p.clientId)} mostrarAlerta
+                seleccionable={seleccionando}
+                seleccionada={seleccionadas.includes(p.id)}
+                onToggleSeleccion={toggleSeleccion}
               />
             ))}
           </div>
