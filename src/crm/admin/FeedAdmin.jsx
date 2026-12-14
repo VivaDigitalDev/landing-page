@@ -21,6 +21,7 @@ export default function FeedAdmin() {
           piezas={piezas.filter((p) => p.clientId === clientId)}
           mostrarAvisoSinArchivo
           clienteNombre={nombreCliente}
+          editable
         />
       )}
     </div>
