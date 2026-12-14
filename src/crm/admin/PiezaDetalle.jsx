@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS } from '../lib/data.js'
+import { obtenerPieza, obtenerCliente, actualizarPieza, borrarPieza, ESTADOS, labelEstado } from '../lib/data.js'
 import { useNavigate } from 'react-router-dom'
 import ArchivoPreview from '../components/ArchivoPreview.jsx'
 import Comentarios from '../components/Comentarios.jsx'
+
+// Entrar a uno de estos estados, o salir de "publicado", es lo bastante importante
+// (le llega al cliente o se considera ya publicado) como para pedir confirmación;
+// moverse entre los estados de producción interna sigue siendo instantáneo.
+const ESTADOS_RIESGOSOS = ['aprobado', 'programado', 'publicado']
 
 export default function PiezaDetalle() {
   const { id } = useParams()
@@ -11,6 +16,7 @@ export default function PiezaDetalle() {
   const [pieza, setPieza] = useState(null)
   const [cliente, setCliente] = useState(null)
   const [cambiandoEstado, setCambiandoEstado] = useState(false)
+  const [confirmandoEstado, setConfirmandoEstado] = useState(null) // estado elegido, pendiente de confirmar
   const [borrando, setBorrando] = useState(false)
   const [confirmandoBorrar, setConfirmandoBorrar] = useState(false)
   const [error, setError] = useState('')
@@ -55,6 +61,21 @@ export default function PiezaDetalle() {
     }
   }
 
+  function elegirEstado(nuevoStatus) {
+    if (nuevoStatus === pieza.status) return
+    if (ESTADOS_RIESGOSOS.includes(nuevoStatus) || pieza.status === 'publicado') {
+      setConfirmandoEstado(nuevoStatus)
+    } else {
+      cambiarEstado(nuevoStatus)
+    }
+  }
+
+  function confirmarEstado() {
+    const nuevoStatus = confirmandoEstado
+    setConfirmandoEstado(null)
+    cambiarEstado(nuevoStatus)
+  }
+
   return (
     <div className="crm-page crm-page--angosta">
       <div className="crm-page__header">
@@ -66,10 +87,27 @@ export default function PiezaDetalle() {
       {pieza.copy && <p className="crm-copy">{pieza.copy}</p>}
       <label className="crm-estado-select">
         Estado
-        <select value={pieza.status} disabled={cambiandoEstado} onChange={(e) => cambiarEstado(e.target.value)}>
+        <select
+          value={confirmandoEstado || pieza.status}
+          disabled={cambiandoEstado}
+          onChange={(e) => elegirEstado(e.target.value)}
+        >
           {ESTADOS.map((est) => <option key={est.id} value={est.id}>{est.label}</option>)}
         </select>
       </label>
+      {confirmandoEstado && (
+        <div className="crm-confirm">
+          <p>¿Cambiar el estado a "{labelEstado(confirmandoEstado)}"?</p>
+          <div className="crm-acciones">
+            <button className="crm-btn" onClick={confirmarEstado} disabled={cambiandoEstado}>
+              {cambiandoEstado ? 'Cambiando…' : 'Sí, cambiar'}
+            </button>
+            <button className="crm-btn crm-btn--ghost" onClick={() => setConfirmandoEstado(null)} disabled={cambiandoEstado}>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
       {pieza.archivos?.length > 0 && (
         <div className="crm-galeria">
           {pieza.archivos.map((a, i) => <ArchivoPreview key={i} archivo={a} alt={pieza.title} />)}
