@@ -247,6 +247,8 @@
 }
 .crm-thumb--carpeta .crm-thumb__nombre { color: #7a4a00; }
 .crm-thumb--archivo .crm-thumb__nombre { color: var(--crm-bordo); }
+.crm-thumb--embed { padding: 0; background: #ddd; }
+.crm-thumb__iframe { width: 100%; height: 100%; border: none; pointer-events: none; }
 .crm-thumb__icono { font-size: 24px; }
 .crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
