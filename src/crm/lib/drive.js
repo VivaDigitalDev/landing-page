@@ -34,6 +34,18 @@ export function linkVerEnDrive(link) {
   return id ? `https://drive.google.com/file/d/${id}/view` : link
 }
 
+// El NAS Ugreen (ug.link) permite embeberse en un iframe de otro sitio. Otros
+// servicios (p. ej. el Drive propio en drive.vivadigital.com.ar) lo bloquean con
+// su propia Content-Security-Policy (frame-ancestors): intentar embeberlos deja
+// un recuadro en blanco sin aviso, así que solo se embebe lo que sabemos que anda.
+export function esLinkDeNAS(link) {
+  try {
+    return /(^|\.)ug\.link$/.test(new URL(link).hostname)
+  } catch {
+    return false
+  }
+}
+
 // Detecta los casos conocidos de "pegaron el link de la carpeta entera, no el del
 // archivo puntual" (Drive y el NAS Ugreen/ug.link). No cubre todas las nubes posibles:
 // es un aviso para los casos más comunes, no una garantía.
