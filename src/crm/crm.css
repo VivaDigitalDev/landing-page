@@ -188,15 +188,20 @@
 }
 .crm-card--seleccionada { border-color: var(--crm-bordo); box-shadow: 0 0 0 1px var(--crm-bordo); }
 .crm-card__link { display: flex; flex-direction: column; gap: 4px; padding: 12px; }
-/* Lugar para el checkbox: sin esto, un título largo pasa por debajo. */
-.crm-card--seleccionable .crm-card__link { padding-right: 34px; }
-/* Encima de la miniatura (que tiene margen negativo) y del resto del contenido;
-   el fondo blanco la hace legible incluso sobre una foto oscura. */
+/* Lugar para la zona de clic del checkbox: sin esto, un título largo pasa por debajo. */
+.crm-card--seleccionable .crm-card__link { padding-right: 48px; }
+/* Zona de clic de 44x44 (el piso táctil del resto del CRM), más grande que el
+   checkbox visible de adentro: un <label> reenvía el clic de toda la zona al
+   checkbox, así que ningún punto de la esquina llega al link de atrás. */
+.crm-card__check-zona {
+  position: absolute; top: 0; right: 0; z-index: 1; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
 /* #crm-root antepuesto: sin él, "#crm-root input[type='checkbox']" (ID, más
    específico) le gana a este ancho/alto y el checkbox queda en su tamaño nativo. */
 #crm-root .crm-card__check {
-  position: absolute; top: 8px; right: 8px; z-index: 1; width: 20px; height: 20px;
-  margin: 0; background: #fff; border-radius: 5px; box-shadow: 0 0 0 1px var(--crm-borde);
+  width: 20px; height: 20px; margin: 0; background: #fff; border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--crm-borde);
 }
 .crm-card__fecha { font-size: 12px; color: var(--crm-rojo); }
 .crm-card__thumb {
@@ -247,10 +252,22 @@
 }
 .crm-thumb--carpeta .crm-thumb__nombre { color: #7a4a00; }
 .crm-thumb--archivo .crm-thumb__nombre { color: var(--crm-bordo); }
-.crm-thumb--embed { padding: 0; background: #ddd; }
+.crm-thumb--embed { position: relative; padding: 0; background: #ddd; }
 .crm-thumb__iframe { width: 100%; height: 100%; border: none; pointer-events: none; }
+/* El NAS tarda unos segundos en mostrar la foto real y hasta entonces se ve su
+   propia pantalla de carga sin estilo; como es de otro origen no hay forma de
+   saber desde acá cuándo terminó, así que esto tapa esa ventana por un tiempo
+   fijo (pensado para el caso común) y se esconde sola, haya terminado o no. */
+.crm-thumb__skeleton {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, var(--crm-crema) 35%, #fff 50%, var(--crm-crema) 65%);
+  background-size: 250% 100%;
+  animation: crm-skeleton-brillo 1.4s ease-in-out infinite, crm-skeleton-esconder 0s 8s forwards;
+}
+@keyframes crm-skeleton-brillo { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes crm-skeleton-esconder { to { opacity: 0; visibility: hidden; } }
 .crm-thumb__icono { font-size: 24px; }
-.crm-thumb__nombre { font-size: 10px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.crm-thumb__nombre { font-size: 12px; color: #6b5a63; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
 /* --- lightbox (previsualizar una miniatura sin salir del CRM) --- */
 .crm-lightbox {
