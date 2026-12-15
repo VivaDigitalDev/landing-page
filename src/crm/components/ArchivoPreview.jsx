@@ -103,10 +103,15 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   // miniatura, pero su propia página para compartir sí se puede embeber en un
   // iframe, así que se incrusta directo, sin esperar un clic. Tarda unos
   // segundos en mostrar la foto real; mientras tanto se ve su propia pantalla
-  // de carga. pointer-events:none porque es solo para mirar, no interactuar.
+  // de carga (o, si el link venció, su propio aviso de error) sin ningún
+  // estilo nuestro. No hay forma de leer ese estado desde afuera (es de otro
+  // origen), así que el skeleton de acá no sabe si ya cargó: tapa esa
+  // ventana inicial por un tiempo fijo y después se esconde sola, haya
+  // terminado o no. pointer-events:none porque es solo para mirar, no interactuar.
   return (
     <div className="crm-thumb crm-thumb--embed" title={nombre || url}>
       <iframe src={url} title={alt || nombre || 'Vista previa del archivo'} className="crm-thumb__iframe" />
+      <div className="crm-thumb__skeleton" aria-hidden="true" />
     </div>
   )
 }

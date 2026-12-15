@@ -14,13 +14,21 @@ export default function TarjetaPieza({
   return (
     <div className={`crm-card${seleccionada ? ' crm-card--seleccionada' : ''}${seleccionable ? ' crm-card--seleccionable' : ''}`}>
       {seleccionable && (
-        <input
-          type="checkbox"
-          className="crm-card__check"
-          checked={seleccionada}
-          onChange={() => onToggleSeleccion?.(p.id)}
-          aria-label={`Seleccionar "${p.title}"`}
-        />
+        // La zona de clic (44x44, el piso táctil del resto del CRM) es más grande
+        // que el checkbox visible (20x20): sin esto, un clic apenas desviado caía
+        // en el <Link> de atrás, navegaba a la pieza y borraba la selección en
+        // lote entera sin aviso. El <label> reenvía el clic de toda la zona al
+        // checkbox (comportamiento nativo), así que ningún punto de esa zona
+        // llega nunca al link de abajo.
+        <label className="crm-card__check-zona">
+          <input
+            type="checkbox"
+            className="crm-card__check"
+            checked={seleccionada}
+            onChange={() => onToggleSeleccion?.(p.id)}
+            aria-label={`Seleccionar "${p.title}"`}
+          />
+        </label>
       )}
       {p.archivos?.[0] && (
         <div className="crm-card__thumb">
