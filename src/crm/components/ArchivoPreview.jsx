@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta } from '../lib/drive.js'
+import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta, esLinkDeNAS } from '../lib/drive.js'
 import Lightbox from './Lightbox.jsx'
 
 const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
@@ -63,21 +63,50 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   }
 
   const esVideo = VIDEO_EXT.includes(extensionDe(nombre))
-  return (
-    <>
-      <button
-        type="button" className="crm-thumb crm-thumb--archivo"
-        onClick={() => setPrevisualizando(true)} title={nombre || url}
-      >
+  const esNAS = esLinkDeNAS(url)
+
+  if (esVideo && esNAS) {
+    // Un video del NAS Ugreen: su página para compartir sí se puede embeber en
+    // un iframe (verificado), pero no tiene sentido mostrarlo siempre incrustado
+    // y reproduciéndose solo, así que se abre en el visor al tocarlo.
+    return (
+      <>
+        <button
+          type="button" className="crm-thumb crm-thumb--archivo"
+          onClick={() => setPrevisualizando(true)} title={nombre || url}
+        >
+          <span className="crm-thumb__icono">🎬</span>
+          <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
+        </button>
+        {previsualizando && (
+          <Lightbox embedUrl={url} alt={nombre} href={url} onClose={() => setPrevisualizando(false)} />
+        )}
+      </>
+    )
+  }
+
+  if (!esNAS) {
+    // Un archivo que no es ni de Drive ni del NAS Ugreen (p. ej. el Drive propio
+    // en drive.vivadigital.com.ar): no sabemos si ese sitio permite embeberse en
+    // un iframe (algunos lo bloquean con su propia política de seguridad y
+    // dejarían un recuadro en blanco sin aviso), así que se abre directo en una
+    // pestaña nueva en vez de intentar embeberlo.
+    return (
+      <a className="crm-thumb crm-thumb--archivo" href={url} target="_blank" rel="noreferrer" title={nombre || url}>
         <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
         <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
-      </button>
-      {previsualizando && (
-        // No es un link de Drive: no hay forma de sacarle una miniatura liviana
-        // (el NAS no tiene un endpoint público para eso), así que se embebe la
-        // página para compartir tal cual (es su propio visor de archivo/carpeta).
-        <Lightbox embedUrl={url} alt={nombre} href={url} onClose={() => setPrevisualizando(false)} />
-      )}
-    </>
+      </a>
+    )
+  }
+
+  // Es una imagen del NAS Ugreen (ug.link): no tiene un endpoint público de
+  // miniatura, pero su propia página para compartir sí se puede embeber en un
+  // iframe, así que se incrusta directo, sin esperar un clic. Tarda unos
+  // segundos en mostrar la foto real; mientras tanto se ve su propia pantalla
+  // de carga. pointer-events:none porque es solo para mirar, no interactuar.
+  return (
+    <div className="crm-thumb crm-thumb--embed" title={nombre || url}>
+      <iframe src={url} title={alt || nombre || 'Vista previa del archivo'} className="crm-thumb__iframe" />
+    </div>
   )
 }
