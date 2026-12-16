@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta, esLinkDeNAS } from '../lib/drive.js'
+import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta, esLinkDeNAS, miniaturaDeDriveVivaDigital } from '../lib/drive.js'
 import Lightbox from './Lightbox.jsx'
 
 const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
@@ -34,7 +34,8 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   }
 
   const miniaturaDrive = miniaturaDeDrive(url)
-  const miniatura = miniaturaDrive || miniaturaManual
+  const miniaturaPropia = miniaturaDeDriveVivaDigital(url)
+  const miniatura = miniaturaDrive || miniaturaPropia || miniaturaManual
 
   if (miniatura && rota) {
     return (
@@ -86,11 +87,10 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   }
 
   if (!esNAS) {
-    // Un archivo que no es ni de Drive ni del NAS Ugreen (p. ej. el Drive propio
-    // en drive.vivadigital.com.ar): no sabemos si ese sitio permite embeberse en
-    // un iframe (algunos lo bloquean con su propia política de seguridad y
-    // dejarían un recuadro en blanco sin aviso), así que se abre directo en una
-    // pestaña nueva en vez de intentar embeberlo.
+    // Un archivo que no es de Drive, del Drive propio ni del NAS Ugreen: no
+    // sabemos si ese sitio permite embeberse en un iframe (algunos lo bloquean
+    // con su propia política de seguridad y dejarían un recuadro en blanco sin
+    // aviso), así que se abre directo en una pestaña nueva en vez de intentarlo.
     return (
       <a className="crm-thumb crm-thumb--archivo" href={url} target="_blank" rel="noreferrer" title={nombre || url}>
         <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
