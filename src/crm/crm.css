@@ -379,7 +379,11 @@
   font-weight: 700; font-size: 14px;
 }
 .crm-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 480px; }
-.crm-feed__celda { position: relative; border: none; padding: 0; aspect-ratio: 1; background: #ddd; overflow: hidden; }
+/* Instagram publica (y recorta) todo a 4:5, sea cual sea la relación de aspecto
+   del archivo original (una portada 9:16, una foto cuadrada, etc.): esta celda
+   imita ese recorte final para que la previsualización muestre cómo se va a ver
+   la pieza una vez publicada, no el archivo entero sin recortar. */
+.crm-feed__celda { position: relative; border: none; padding: 0; aspect-ratio: 4 / 5; background: #ddd; overflow: hidden; }
 .crm-feed__celda .crm-thumb { width: 100%; height: 100%; border-radius: 0; }
 .crm-feed__celda--arrastrando { opacity: .4; }
 .crm-feed__celda--sobre { box-shadow: inset 0 0 0 3px var(--crm-bordo); }
