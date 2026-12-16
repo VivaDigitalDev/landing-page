@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import ArchivoPreview from './ArchivoPreview.jsx'
+import Lightbox from './Lightbox.jsx'
 import { destinoDePieza, actualizarPieza, formatearFecha } from '../lib/data.js'
+import { vistaDeArchivo } from '../lib/drive.js'
 
 // Simula cómo quedaría el feed de Instagram: grilla de 3 columnas con las piezas
 // en revisión en adelante (ya se puede juzgar cómo queda, aunque el cliente todavía
@@ -16,6 +18,7 @@ export default function FeedPreview({ piezas, mostrarAvisoSinArchivo = false, cl
   const [confirmando, setConfirmando] = useState(null) // { origen, destino }
   const [intercambiando, setIntercambiando] = useState(false)
   const [error, setError] = useState('')
+  const [viendo, setViendo] = useState(null) // { pieza, indice } — carrusel abierto en el visor
 
   const enRevisionOMas = piezas
     .filter((p) => ['en_revision', 'aprobado', 'programado', 'publicado'].includes(p.status))
@@ -97,13 +100,38 @@ export default function FeedPreview({ piezas, mostrarAvisoSinArchivo = false, cl
               onDragOver={editable ? (e) => { e.preventDefault(); setSobreCelda(p.id) } : undefined}
               onDragLeave={editable ? () => setSobreCelda((s) => (s === p.id ? null : s)) : undefined}
               onDrop={editable ? (e) => { e.preventDefault(); soltarEnPieza(p) } : undefined}
+              // Captura el clic antes de que llegue al botón propio de ArchivoPreview
+              // (que abriría su propio visor de una sola imagen): acá siempre se
+              // abre el visor del feed, que recorre todos los archivos de a uno
+              // si la pieza es un carrusel.
+              onClickCapture={(e) => { e.preventDefault(); e.stopPropagation(); setViendo({ pieza: p, indice: 0 }) }}
             >
               <ArchivoPreview archivo={p.archivos[0]} alt={p.title} />
+              {p.archivos.length > 1 && (
+                <span className="crm-feed__carrusel" title={`Carrusel de ${p.archivos.length}`}>⧉ {p.archivos.length}</span>
+              )}
               {p.status === 'publicado' && <span className="crm-feed__publicado">Publicado</span>}
             </div>
           ))}
         </div>
       )}
+      {viendo && (() => {
+        const archivos = viendo.pieza.archivos
+        const { miniatura, embedUrl, href } = vistaDeArchivo(archivos[viendo.indice])
+        return (
+          <Lightbox
+            src={miniatura}
+            alt={viendo.pieza.title}
+            embedUrl={embedUrl}
+            href={href}
+            total={archivos.length}
+            indice={viendo.indice}
+            onAnterior={() => setViendo((v) => ({ ...v, indice: (v.indice - 1 + archivos.length) % archivos.length }))}
+            onSiguiente={() => setViendo((v) => ({ ...v, indice: (v.indice + 1) % archivos.length }))}
+            onClose={() => setViendo(null)}
+          />
+        )
+      })()}
     </div>
   )
 }
