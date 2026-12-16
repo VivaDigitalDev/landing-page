@@ -1,12 +1,6 @@
 import { useState } from 'react'
-import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta, esLinkDeNAS, miniaturaDeDriveVivaDigital } from '../lib/drive.js'
+import { miniaturaDeDrive, linkVerEnDrive, esLinkDeCarpeta, esLinkDeNAS, miniaturaDeDriveVivaDigital, esVideoPorNombre, embedDeVideo } from '../lib/drive.js'
 import Lightbox from './Lightbox.jsx'
-
-const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
-
-function extensionDe(nombre) {
-  return (nombre || '').split('.').pop()?.toLowerCase()
-}
 
 // archivo: { url, nombre?, miniatura? }. Si el link es de Google Drive, muestra la
 // miniatura real. Si no, pero alguien pegó una URL de miniatura a mano (ej. para un
@@ -34,8 +28,12 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
   }
 
   const miniaturaDrive = miniaturaDeDrive(url)
-  const miniaturaPropia = miniaturaDeDriveVivaDigital(url)
+  const miniaturaPropia = miniaturaDeDriveVivaDigital(url, nombre)
   const miniatura = miniaturaDrive || miniaturaPropia || miniaturaManual
+  // Si el archivo es un video que se puede embeber (NAS o Drive), esta es la URL
+  // que lo reproduce de verdad; se usa en vez de la portada en cuanto se abre el
+  // visor, así que tocar la portada reproduce el video ahí mismo, no la reagranda.
+  const video = embedDeVideo(url, nombre)
 
   if (miniatura && rota) {
     return (
@@ -50,11 +48,13 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
       <>
         <button type="button" className="crm-thumb" onClick={() => setPrevisualizando(true)}>
           <img src={miniatura} alt={alt} loading="lazy" onError={() => setRota(true)} />
+          {video && <span className="crm-thumb__play" aria-hidden="true">▶</span>}
         </button>
         {previsualizando && (
           <Lightbox
             src={miniatura}
             alt={alt}
+            embedUrl={video}
             href={miniaturaDrive ? linkVerEnDrive(url) : url}
             onClose={() => setPrevisualizando(false)}
           />
@@ -63,13 +63,11 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
     )
   }
 
-  const esVideo = VIDEO_EXT.includes(extensionDe(nombre))
   const esNAS = esLinkDeNAS(url)
 
-  if (esVideo && esNAS) {
-    // Un video del NAS Ugreen: su página para compartir sí se puede embeber en
-    // un iframe (verificado), pero no tiene sentido mostrarlo siempre incrustado
-    // y reproduciéndose solo, así que se abre en el visor al tocarlo.
+  if (video) {
+    // Un video sin portada propia (NAS, o Drive sin miniatura): el botón ya
+    // avisa que es un video y el visor lo reproduce directo al tocarlo.
     return (
       <>
         <button
@@ -80,7 +78,7 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
           <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
         </button>
         {previsualizando && (
-          <Lightbox embedUrl={url} alt={nombre} href={url} onClose={() => setPrevisualizando(false)} />
+          <Lightbox embedUrl={video} alt={nombre} href={url} onClose={() => setPrevisualizando(false)} />
         )}
       </>
     )
@@ -93,7 +91,7 @@ export default function ArchivoPreview({ archivo, alt = '' }) {
     // aviso), así que se abre directo en una pestaña nueva en vez de intentarlo.
     return (
       <a className="crm-thumb crm-thumb--archivo" href={url} target="_blank" rel="noreferrer" title={nombre || url}>
-        <span className="crm-thumb__icono">{esVideo ? '🎬' : '🖼️'}</span>
+        <span className="crm-thumb__icono">{esVideoPorNombre(nombre) ? '🎬' : '🖼️'}</span>
         <span className="crm-thumb__nombre">{nombre || 'Ver archivo'}</span>
       </a>
     )

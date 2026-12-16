@@ -54,13 +54,51 @@ function esLinkDeDriveVivaDigital(link) {
   }
 }
 
+const VIDEO_EXT = ['mp4', 'mov', 'webm', 'avi']
+
+export function esVideoPorNombre(nombre) {
+  return VIDEO_EXT.includes((nombre || '').split('.').pop()?.toLowerCase())
+}
+
 // El Drive propio (drive.vivadigital.com.ar, Nextcloud) sirve la miniatura real
 // del archivo agregando "/preview" al final del link para compartir que se pega
 // tal cual; es una imagen servida directo (no un iframe), así que no choca con su
-// CSP. El link que se guarda y al que lleva "ver archivo" queda sin tocar.
-export function miniaturaDeDriveVivaDigital(link) {
-  if (!link || !esLinkDeDriveVivaDigital(link)) return null
+// CSP. El link que se guarda y al que lleva "ver archivo" queda sin tocar. Pero
+// ese servidor no genera "/preview" de videos (solo de imágenes): para un video
+// ahí, forzarlo solo daría una miniatura rota, así que queda en manos de la
+// portada puesta a mano (si hay una).
+export function miniaturaDeDriveVivaDigital(link, nombre) {
+  if (!link || !esLinkDeDriveVivaDigital(link) || esVideoPorNombre(nombre)) return null
   return `${link.replace(/\/+$/, '')}/preview`
+}
+
+// Para un video, arma la URL que lo reproduce de verdad (no solo su portada),
+// para embeber en un iframe. El NAS Ugreen permite embeber tal cual su propia
+// página para compartir; Google Drive tiene su propio endpoint "/preview"
+// pensado para eso. El Drive propio (Nextcloud) bloquea el embed con su propia
+// Content-Security-Policy (frame-ancestors): no hay forma de reproducirlo acá,
+// así que para ese caso (y cualquier otro no reconocido) devuelve null.
+export function embedDeVideo(link, nombre) {
+  if (!esVideoPorNombre(nombre)) return null
+  if (esLinkDeNAS(link)) return link
+  const id = idDeDriveLink(link)
+  return id ? `https://drive.google.com/file/d/${id}/preview` : null
+}
+
+// Resume cómo mostrar un archivo { url, nombre?, miniatura? } en un visor: su
+// miniatura (si hay una, real o puesta a mano), la URL que lo reproduce si es
+// un video embebible, y el link al que debería llevar "Ver original". Junta en
+// un solo lugar la misma detección que usa ArchivoPreview, para no repetirla
+// en el navegador de carrusel del feed.
+export function vistaDeArchivo(archivo) {
+  const { url, nombre, miniatura: miniaturaManual } = archivo || {}
+  const miniaturaDrive = miniaturaDeDrive(url)
+  const miniatura = miniaturaDrive || miniaturaDeDriveVivaDigital(url, nombre) || miniaturaManual
+  return {
+    miniatura,
+    embedUrl: embedDeVideo(url, nombre),
+    href: miniaturaDrive ? linkVerEnDrive(url) : url,
+  }
 }
 
 // Detecta los casos conocidos de "pegaron el link de la carpeta entera, no el del
